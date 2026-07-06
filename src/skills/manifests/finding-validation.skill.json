@@ -1,0 +1,40 @@
+{
+  "id": "finding-validation",
+  "version": "1.0.0",
+  "description": "Validate security findings against concrete evidence artifacts, scope rules, and reproducibility requirements.",
+  "tools": ["artifact.read", "data.validate-schema", "agent.review", "security.scope-validate"],
+  "promptProfile": "critic",
+  "artifacts": ["pentest/findings.json", "pentest/validated-findings.json", "evals/pentest-lite-verification.json"],
+  "owner": "system",
+  "requiredInputs": ["findings", "evidenceManifest", "scopeArtifact"],
+  "operatingRules": [
+    "Reject findings that cite missing evidence artifacts.",
+    "Reject findings for URLs or files outside the validated scope.",
+    "Separate confirmed, suspected, duplicate, and out-of-scope findings.",
+    "Preserve reproduction steps and remediation notes for every confirmed finding."
+  ],
+  "examples": [
+    "Validate header and CORS findings against saved probe evidence.",
+    "Deduplicate similar endpoint findings while preserving affected targets."
+  ],
+  "failureModes": [
+    "A finding references missing evidence.",
+    "A finding target is outside scope.",
+    "Severity is unsupported or not justified by the evidence."
+  ],
+  "lifecycle": {
+    "defaultState": "installed",
+    "requiresReview": false,
+    "reviewStatus": "not-required",
+    "notes": ["Harness-native skill for security finding validation."]
+  },
+  "risk": {
+    "level": "low",
+    "policyClasses": ["read-only", "write-to-workspace"],
+    "externalSideEffects": false,
+    "requiresHumanReview": false
+  },
+  "smoke": {
+    "description": "Covered by pentest workflow verification tests."
+  }
+}

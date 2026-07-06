@@ -1,0 +1,37 @@
+{
+  "id": "coordinator-automation-ops",
+  "version": "1.0.0",
+  "description": "Use durable automations as a coordinator follow-up mechanism without broad connector or data-authoring authority.",
+  "tools": ["coordinator.queue-from-request"],
+  "promptProfile": "force",
+  "artifacts": [],
+  "owner": "system",
+  "requiredInputs": ["goal"],
+  "operatingRules": [
+    "Treat automations as durable follow-up work that can continue outside the current coordinator turn.",
+    "Inspect existing automation state before creating, triggering, or updating an automation.",
+    "Create or update automations with enough bounded request context for a future coordinator run to continue independently.",
+    "Use available automation actions to create, inspect, trigger, or update lifecycle state while preserving approval and policy boundaries."
+  ],
+  "examples": [],
+  "failureModes": [
+    "The requested follow-up lacks enough context for a future coordinator run to act independently.",
+    "The automation would cross an approval or external-side-effect boundary without explicit policy coverage.",
+    "The automation target cannot be resolved from inspected state."
+  ],
+  "lifecycle": {
+    "defaultState": "installed",
+    "requiresReview": false,
+    "reviewStatus": "not-required",
+    "notes": ["Coordinator-native skill for durable automation operations."]
+  },
+  "risk": {
+    "level": "medium",
+    "policyClasses": ["read-only", "write-to-workspace"],
+    "externalSideEffects": false,
+    "requiresHumanReview": false
+  },
+  "smoke": {
+    "description": "Covered by coordinator automation action-plan tests."
+  }
+}

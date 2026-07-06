@@ -1,0 +1,13 @@
+{
+  "schemaVersion": "report.measurement-plan.v1",
+  "sections": [],
+  "unassignedMeasurements": [
+    {
+      "id": "intake.scope-completeness",
+      "missingArtifacts": ["source/source-manifest.json", "database/access-request.json"]
+    }
+  ],
+  "warnings": [
+    "Measurement intake.scope-completeness is configured for signal-scan but is not assigned to a profile section."
+  ]
+}

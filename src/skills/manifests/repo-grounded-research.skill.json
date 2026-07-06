@@ -1,0 +1,43 @@
+{
+  "id": "repo-grounded-research",
+  "version": "1.0.0",
+  "description": "Combine source inspection, PDF/document ingestion, web search, page fetch, and citation extraction to produce evidence-backed research outputs and reusable research assets.",
+  "tools": ["repo.list-files", "repo.read-text", "research.ingest-source", "research.create-asset", "web.search", "web.fetch", "citation.extract"],
+  "promptProfile": "force",
+  "artifacts": ["research/evidence-log.md", "research/evidence-log.json", "research/memo.md", "research/memo.json"],
+  "owner": "system",
+  "requiredInputs": ["goal", "repoPath", "researchQuestions"],
+  "operatingRules": [
+    "Ground claims in observed repository files, ingested PDFs/documents, or fetched sources with citation records.",
+    "When a selected PDF or uploaded document is available, ingest it first and cite extracted page or document-section targets rather than reasoning around an opaque file.",
+    "Use research.create-asset with type pdf-brief when the user asks for a PDF deliverable or exportable cited brief.",
+    "Keep evidence logs distinct from synthesized memo conclusions.",
+    "Flag inaccessible, stale, or weak sources instead of filling gaps with guesses; do not turn parser/tool limitations into user-facing recommendations.",
+    "Preserve source URLs, excerpts, and artifact paths needed for reviewer inspection."
+  ],
+  "examples": [
+    "Inspect local repository context and produce an evidence-backed research memo.",
+    "Fetch public sources and emit citation records for reviewer inspection.",
+    "Ingest an uploaded PDF, preserve page-level citations, and create a PDF brief from the processed corpus."
+  ],
+  "failureModes": [
+    "Search provider returns no usable public sources.",
+    "Fetched pages or uploaded PDFs are inaccessible, encrypted, scanned-only, or too noisy to cite.",
+    "Research output lacks enough source evidence for review."
+  ],
+  "lifecycle": {
+    "defaultState": "installed",
+    "requiresReview": false,
+    "reviewStatus": "not-required",
+    "notes": ["Built-in skill manifest shipped with Aegis."]
+  },
+  "risk": {
+    "level": "medium",
+    "policyClasses": ["read-only"],
+    "externalSideEffects": false,
+    "requiresHumanReview": false
+  },
+  "smoke": {
+    "description": "Covered by research workflow citation and artifact tests."
+  }
+}

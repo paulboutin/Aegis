@@ -1,0 +1,17 @@
+# Example control-plane configuration.
+# Prefer generating this with scripts/setup-control-plane-storage.sh so the
+# storage layout is created and marked as intentional.
+
+AGENT_HARNESS_HOST=127.0.0.1
+AGENT_HARNESS_PORT=4317
+AGENT_HARNESS_DATA_DIR="${HOME}/Aegis"
+AGENT_HARNESS_WORKFLOW_DIR="/path/to/agent-harness/workflows"
+AGENT_HARNESS_SKILL_DIR="/path/to/agent-harness/src/skills/manifests"
+AGENT_HARNESS_WORKER_MODE=api-worker
+
+# Leave empty for localhost-only development. Set before binding to LAN.
+AGENT_HARNESS_TOKEN=
+
+# Optional scoped token for headless agents. Agents can read and steer runs,
+# but cannot approve, mutate operator config, or call blocked/destructive paths.
+AGENT_HARNESS_AGENT_TOKEN=

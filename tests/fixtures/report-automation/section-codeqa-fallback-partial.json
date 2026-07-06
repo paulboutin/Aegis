@@ -1,0 +1,50 @@
+{
+  "schemaVersion": "report.section.v1",
+  "sectionId": "code-quality",
+  "title": "Code Quality And Test Posture",
+  "status": "partial",
+  "result": "watch",
+  "summary": "Code QA used deterministic evidence fallback because model-backed review was unavailable.",
+  "customerNarrative": "The review completed with limited confidence. Automated command evidence found test and dependency signals, but the model-backed code review did not complete.",
+  "narrative": "Deterministic evidence fallback was used. Confidence is limited until model-backed Code QA completes.",
+  "findings": [
+    {
+      "id": "fallback-test-coverage",
+      "severity": "medium",
+      "category": "test-coverage",
+      "title": "Code QA fallback reduced review confidence.",
+      "detail": "The deterministic fallback reviewed command and manifest evidence only, so deeper source-level review confidence is limited.",
+      "recommendation": "Rerun Code QA with model-backed security and quality review, then compare command evidence against source-level findings.",
+      "evidenceRefs": ["fallback-evidence"]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "fallback-evidence",
+      "label": "Deterministic command evidence",
+      "artifactPath": "quality/preflight-summary.json",
+      "note": "Fallback evidence was collected from deterministic commands."
+    }
+  ],
+  "scores": [
+    {
+      "dimension": "Code QA confidence",
+      "score": 58,
+      "label": "Low confidence fallback",
+      "rationale": "Model-backed review did not complete.",
+      "evidenceRefs": ["fallback-evidence"]
+    }
+  ],
+  "checklist": [
+    {
+      "label": "Model-backed Code QA completed.",
+      "status": "warn",
+      "note": "Fallback evidence was used instead.",
+      "evidenceRefs": ["fallback-evidence"]
+    }
+  ],
+  "metadata": {
+    "producer": "code-security-qa",
+    "confidence": "Low confidence because deterministic fallback evidence was used."
+  }
+}

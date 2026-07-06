@@ -1,0 +1,55 @@
+{
+  "schemaVersion": "reportops.order.v1",
+  "type": "reportops.order.created",
+  "orderId": "REPORTOPS-SAMPLECO-DEMO-SCALE-20260608-001",
+  "createdAt": "2026-06-08T17:10:00.000Z",
+  "source": {
+    "system": "ReportOps",
+    "channel": "email"
+  },
+  "contact": {
+    "name": "Paul Boutin",
+    "email": "paul@example.com",
+    "businessName": "SampleCo Demo",
+    "contactRole": "Owner",
+    "companyUrl": "https://sampleco-demo.example.com"
+  },
+  "review": {
+    "plan": "scale-diligence",
+    "reportProfile": "reportops-scale-diligence-v1",
+    "upgrades": [],
+    "details": {
+      "kind": "scale-diligence",
+      "diligenceDriver": "Enterprise pilot",
+      "diligenceTimeline": "Preparing ahead of process",
+      "currentUsage": "Local demo and AI Studio app review.",
+      "stakeholderAudience": "Technical founder, pilot customer evaluator, and implementation reviewer.",
+      "stakeholderConcerns": "Assess whether the app structure, Firebase/Gemini integration, demo data posture, and build/test hygiene are credible enough for a larger pilot review."
+    }
+  },
+  "product": {
+    "appUrl": "https://sampleco-demo.example.com",
+    "appType": "AI agent or workflow",
+    "dataSensitivity": "Public or demo data only",
+    "source": {
+      "method": "archive",
+      "archiveReference": "/tmp/sampleco-demo-site.zip",
+      "archiveNotes": "Sample archive reference for the SampleCo Demo example project."
+    }
+  },
+  "access": {
+    "database": {
+      "available": false
+    },
+    "nda": {
+      "required": false
+    },
+    "generalNotes": "Local test order. No customer NDA or production data access required."
+  },
+  "delivery": {
+    "replyTo": "paul@example.com",
+    "cc": [],
+    "subject": "ReportOps Scale Diligence report for SampleCo Demo",
+    "preferredDelivery": "gmail-draft"
+  }
+}

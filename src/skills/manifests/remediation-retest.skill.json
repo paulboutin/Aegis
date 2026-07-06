@@ -1,0 +1,40 @@
+{
+  "id": "remediation-retest",
+  "version": "1.0.0",
+  "description": "Retest prior security findings after remediation and update evidence-backed finding status.",
+  "tools": ["security.scope-validate", "security.http-probe", "security.header-check", "security.cors-check", "coordinator.queue-from-request"],
+  "promptProfile": "critic",
+  "artifacts": ["pentest/retest-plan.json", "pentest/retest-results.json", "pentest/report.md"],
+  "owner": "system",
+  "requiredInputs": ["previousFindings", "scopeArtifact"],
+  "operatingRules": [
+    "Retest only findings with in-scope targets and safe reproduction steps.",
+    "Use the same evidence contracts as the original finding when possible.",
+    "Mark findings fixed, still-vulnerable, blocked, or out-of-scope.",
+    "Queue remediation work through approval-gated coordinator workflows when code changes are needed."
+  ],
+  "examples": [
+    "Retest missing security headers after a deployment.",
+    "Queue a remediation run for a confirmed repo-level secret exposure."
+  ],
+  "failureModes": [
+    "Prior findings lack reproducible evidence.",
+    "Retest scope no longer matches the original target.",
+    "Remediation requires repo writes that are not approved."
+  ],
+  "lifecycle": {
+    "defaultState": "installed",
+    "requiresReview": false,
+    "reviewStatus": "not-required",
+    "notes": ["Harness-native skill for security remediation retest."]
+  },
+  "risk": {
+    "level": "medium",
+    "policyClasses": ["read-only", "write-to-workspace"],
+    "externalSideEffects": false,
+    "requiresHumanReview": false
+  },
+  "smoke": {
+    "description": "Covered by future retest workflow tests."
+  }
+}

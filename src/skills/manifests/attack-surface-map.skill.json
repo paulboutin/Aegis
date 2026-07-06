@@ -1,0 +1,40 @@
+{
+  "id": "attack-surface-map",
+  "version": "1.0.0",
+  "description": "Map authorized web, API, and repository attack surface before security probing starts.",
+  "tools": ["security.scope-validate", "repo.list-files", "repo.read-text", "browser.capture-page", "security.http-probe"],
+  "promptProfile": "critic",
+  "artifacts": ["pentest/scope.json", "pentest/attack-surface.json", "pentest/evidence-manifest.json"],
+  "owner": "system",
+  "requiredInputs": ["goal", "targetUrls", "authorizedHosts"],
+  "operatingRules": [
+    "Validate explicit authorized hosts before describing any target as in scope.",
+    "Separate observed routes, inferred endpoints, and repository-derived candidates.",
+    "Mark authentication, test-account, and exclusion assumptions as blockers when missing.",
+    "Do not probe excluded paths or hosts outside the validated scope."
+  ],
+  "examples": [
+    "Normalize staging app URLs, crawl initial pages, and summarize observed routes.",
+    "Combine repo route files and OpenAPI-like assets into an attack-surface map."
+  ],
+  "failureModes": [
+    "No explicit authorized host was provided.",
+    "The target URL is unavailable or outside the allowed host list.",
+    "The app requires test credentials that were not provided."
+  ],
+  "lifecycle": {
+    "defaultState": "installed",
+    "requiresReview": false,
+    "reviewStatus": "not-required",
+    "notes": ["Harness-native skill for scoped pentest discovery."]
+  },
+  "risk": {
+    "level": "medium",
+    "policyClasses": ["read-only", "write-to-workspace"],
+    "externalSideEffects": false,
+    "requiresHumanReview": false
+  },
+  "smoke": {
+    "description": "Covered by security primitive and workflow inventory tests."
+  }
+}

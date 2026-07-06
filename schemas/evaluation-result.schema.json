@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agent-harness.local/schemas/evaluation-result.schema.json",
+  "title": "EvaluationResult",
+  "type": "object",
+  "required": ["id", "runId", "evaluatorType", "status", "findings", "artifacts", "timestamp"],
+  "properties": {
+    "id": { "type": "string" },
+    "runId": { "type": "string" },
+    "taskId": { "type": "string" },
+    "evaluatorType": { "type": "string" },
+    "status": { "type": "string" },
+    "findings": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "artifacts": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "timestamp": { "type": "string" }
+  },
+  "additionalProperties": false
+}
+

@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agent-harness.local/schemas/report-section.schema.json",
+  "title": "ReportSection",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "sectionId", "title", "status", "summary", "findings", "evidence", "scores"],
+  "properties": {
+    "schemaVersion": { "const": "report.section.v1" },
+    "sectionId": { "type": "string", "minLength": 1 },
+    "title": { "type": "string", "minLength": 1 },
+    "status": { "enum": ["completed", "partial", "blocked", "failed"] },
+    "result": { "enum": ["pass", "fail", "watch", "not_applicable"] },
+    "summary": { "type": "string" },
+    "narrative": { "type": "string" },
+    "customerNarrative": { "type": "string" },
+    "customerNarrativeParagraphs": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "severity", "title", "detail", "recommendation"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "severity": { "enum": ["info", "low", "medium", "high", "critical"] },
+          "category": { "type": "string" },
+          "title": { "type": "string", "minLength": 1 },
+          "detail": { "type": "string" },
+          "recommendation": { "type": "string" },
+          "owner": { "type": "string" },
+          "effort": { "type": "string" },
+          "scoreImpact": { "type": "string" },
+          "evidenceRefs": {
+            "type": "array",
+            "items": { "type": "string" },
+            "default": []
+          }
+        }
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "label"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "label": { "type": "string", "minLength": 1 },
+          "artifactPath": { "type": "string" },
+          "uri": { "type": "string" },
+          "note": { "type": "string" }
+        }
+      }
+    },
+    "scores": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["dimension", "score"],
+        "properties": {
+          "dimension": { "type": "string", "minLength": 1 },
+          "score": { "type": "number", "minimum": 0, "maximum": 100 },
+          "label": { "type": "string" },
+          "rationale": { "type": "string" }
+        }
+      }
+    },
+    "checklist": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["label", "status"],
+        "properties": {
+          "label": { "type": "string", "minLength": 1 },
+          "status": { "enum": ["pass", "warn", "fail", "not-applicable"] },
+          "note": { "type": "string" }
+        }
+      },
+      "default": []
+    },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": true
+    }
+  }
+}

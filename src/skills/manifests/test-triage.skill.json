@@ -1,0 +1,40 @@
+{
+  "id": "test-triage",
+  "version": "1.0.0",
+  "description": "Inspect failing checks, logs, verifier output, and recent repo changes to identify the smallest defensible repair path.",
+  "tools": ["repo.list-files", "repo.read-text", "repo.diff", "repo.run-check"],
+  "promptProfile": "critic",
+  "artifacts": ["evals/test-triage.md", "evals/test-triage.json"],
+  "owner": "system",
+  "requiredInputs": ["goal", "repoPath", "verifierCommand"],
+  "operatingRules": [
+    "Classify failures as product, test, fixture, environment, dependency, or timeout before recommending repair.",
+    "Use the smallest failing signal that explains the observed verifier output.",
+    "Prefer rerunning focused checks over broad test commands when narrowing a failure.",
+    "Separate confirmed root causes from plausible hypotheses."
+  ],
+  "examples": [
+    "Analyze verifier failures and separate product bugs from test/environment failures.",
+    "Propose a minimal repair path after a coding workflow verifier fails."
+  ],
+  "failureModes": [
+    "Verifier output is truncated before the root failure appears.",
+    "Multiple independent failures require separate repair loops.",
+    "The failing check depends on unavailable external services or local architecture-specific native modules."
+  ],
+  "lifecycle": {
+    "defaultState": "installed",
+    "requiresReview": false,
+    "reviewStatus": "not-required",
+    "notes": ["Harness-native skill for deterministic verification and repair planning."]
+  },
+  "risk": {
+    "level": "medium",
+    "policyClasses": ["read-only", "write-to-workspace"],
+    "externalSideEffects": false,
+    "requiresHumanReview": false
+  },
+  "smoke": {
+    "description": "Covered by verifier and workflow profile tests."
+  }
+}

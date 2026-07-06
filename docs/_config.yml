@@ -1,0 +1,13 @@
+title: Aegis Documentation
+description: Local-first AI operations workspace for supervised agent workflows, approvals, traces, and private automation.
+url: https://paulboutin.github.io
+baseurl: /Aegis
+markdown: kramdown
+plugins: []
+exclude:
+  - assets/readme/
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: default

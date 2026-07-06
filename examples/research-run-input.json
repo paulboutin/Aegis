@@ -1,0 +1,13 @@
+{
+  "workflowTemplateId": "research-memo",
+  "worker": {
+    "provider": "ollama",
+    "model": "qwen3-coder:480b-cloud"
+  },
+  "goal": "Research how the current Aegis runtime can support non-coding workflows with durable state, trace visibility, and operator approval gates.",
+  "repoPath": ".",
+  "verifier": {
+    "command": ["node", "-e", "process.exit(0)"]
+  },
+  "requestExternalWrite": false
+}

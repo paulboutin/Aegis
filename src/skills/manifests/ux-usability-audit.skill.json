@@ -1,0 +1,53 @@
+{
+  "id": "ux-usability-audit",
+  "version": "1.0.0",
+  "description": "Run app-map-first UX usability audits using mapped task paths, NN/g heuristic evaluation, WCAG-oriented operability checks, and screenshot policy validation.",
+  "tools": ["agent.qa-browser"],
+  "promptProfile": "critic",
+  "artifacts": [
+    "ux/app-map.json",
+    "ux/app-map.md",
+    "ux/task-paths.json",
+    "ux/usability-matrix.json",
+    "ux/accessibility-checks.json",
+    "ux/screenshot-policy.json",
+    "qa/report.json",
+    "qa/findings.json",
+    "final/report-section.json"
+  ],
+  "owner": "system",
+  "requiredInputs": ["goal", "targetUrl", "taskPaths"],
+  "operatingRules": [
+    "Generate a durable app map before assigning UX findings.",
+    "Every UX finding must reference an app-map node id, task-path id, matrix dimension, and evidence artifact.",
+    "Use NN/g heuristics for usability scoring and WCAG 2.2-oriented checks for accessibility and operability.",
+    "Classify load timing, console errors, and network failures as performance/runtime evidence unless they create a visible user-facing usability blocker.",
+    "Include screenshots only for recommended visual changes, sticky spots, blocked states, visible errors, mobile-specific issues, or accessibility/form evidence.",
+    "Do not use screenshots as generic page-loaded proof; use app-map nodes, DOM summaries, traces, and accessibility snapshots for coverage evidence."
+  ],
+  "examples": [
+    "Map the signed-in onboarding flow, run the primary task path, score usability heuristics, and report only actionable sticky spots.",
+    "Audit a mobile task path against navigation, form recovery, accessibility-operability, and trust-copy dimensions."
+  ],
+  "failureModes": [
+    "The app map cannot be generated or has no reachable entry point.",
+    "Required task paths cannot be started from mapped nodes.",
+    "Findings are not grounded in app-map nodes and task-path evidence.",
+    "Screenshots are included without a linked finding or recommendation."
+  ],
+  "lifecycle": {
+    "defaultState": "installed",
+    "requiresReview": false,
+    "reviewStatus": "not-required",
+    "notes": ["Harness-native skill for app-map-first UX report workflows."]
+  },
+  "risk": {
+    "level": "medium",
+    "policyClasses": ["read-only", "write-to-workspace"],
+    "externalSideEffects": false,
+    "requiresHumanReview": false
+  },
+  "smoke": {
+    "description": "Covered by UX audit workflow contract and report acceptance tests."
+  }
+}

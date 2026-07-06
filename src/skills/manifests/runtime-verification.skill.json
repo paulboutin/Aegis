@@ -1,0 +1,59 @@
+{
+  "id": "runtime-verification",
+  "version": "1.0.0",
+  "description": "Verify local application runtime behavior with bounded commands, loopback health probes, and optional browser evidence before claiming a coding workflow works end to end.",
+  "tools": [
+    "runtime.verify-local-app",
+    "browser.capture-page",
+    "agent.qa-browser"
+  ],
+  "promptProfile": "critic",
+  "artifacts": [
+    "runtime/verification.json",
+    "qa/browser-capture.json",
+    "qa/report.md",
+    "qa/findings.json"
+  ],
+  "owner": "system",
+  "requiredInputs": [
+    "goal",
+    "repoPath"
+  ],
+  "operatingRules": [
+    "Run runtime.verify-local-app before claiming a local service, health endpoint, or app runtime is verified.",
+    "Keep runtime health probes local-only; use browser.capture-page for UI evidence after the local runtime check is passing or when the failure itself needs browser evidence.",
+    "Use bounded start, check, and cleanup commands that return; do not hide a foreground dev server inside a verifier step.",
+    "Report runtime blockers separately from implementation, verifier, policy, browser tooling, and operator cancellation failures.",
+    "Preserve artifact paths so the coordinator can cite the exact runtime and browser evidence."
+  ],
+  "examples": [
+    "Restart a local control plane, probe http://127.0.0.1:4317/health, and write runtime/verification.json.",
+    "Run a project check command, verify a localhost app endpoint, then capture browser DOM, console, network, and screenshot evidence."
+  ],
+  "failureModes": [
+    "The app is not running or the configured start command does not return.",
+    "The health probe target is not loopback or localhost.",
+    "The local endpoint returns an unexpected status or body.",
+    "Browser capture fails after runtime health has passed."
+  ],
+  "lifecycle": {
+    "defaultState": "installed",
+    "requiresReview": false,
+    "reviewStatus": "not-required",
+    "notes": [
+      "Harness-native skill for Aegis-owned runtime verification."
+    ]
+  },
+  "risk": {
+    "level": "medium",
+    "policyClasses": [
+      "read-only",
+      "write-to-workspace"
+    ],
+    "externalSideEffects": false,
+    "requiresHumanReview": false
+  },
+  "smoke": {
+    "description": "Covered by primitive runtime verifier and skill registry tests."
+  }
+}

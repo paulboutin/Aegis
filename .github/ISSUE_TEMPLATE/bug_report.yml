@@ -1,0 +1,63 @@
+name: Bug report
+description: Report a reproducible defect in Aegis.
+title: "[Bug]: "
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Do not report security vulnerabilities here. Follow SECURITY.md for private reporting.
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: What happened?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Reproduction steps
+      description: List exact steps, commands, workflow inputs, or dashboard actions.
+      placeholder: |
+        1. Run ...
+        2. Open ...
+        3. Observe ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: OS, Node version, Aegis commit/version, model provider, local/hosted mode, browser if dashboard-related.
+    validations:
+      required: true
+  - type: checkboxes
+    id: risk
+    attributes:
+      label: Sensitive areas
+      options:
+        - label: Approvals or policy gates
+        - label: Secrets, tokens, or credentials
+        - label: Connector accounts
+        - label: Local files or workspace boundaries
+        - label: Network exposure
+        - label: Dashboard/UI only
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs or artifacts
+      description: Paste relevant logs or link to non-sensitive artifacts. Redact secrets.

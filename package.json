@@ -1,0 +1,46 @@
+{
+  "name": "aegis",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Local-first AI operations workspace for supervised agent workflows, approvals, traces, and private automation.",
+  "type": "commonjs",
+  "packageManager": "npm@11.17.0",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "cli": "tsx src/cli/index.ts",
+    "dev:cli": "tsx src/cli/index.ts",
+    "dev:api": "tsx src/api/server.ts",
+    "start:control-plane": "node dist/src/api/server.js",
+    "serve:control-plane": "npm run build && npm run start:control-plane",
+    "check:native": "node scripts/check-native-runtime.mjs",
+    "rebuild:native": "node scripts/rebuild-native-runtime.mjs",
+    "pretest": "npm run check:native || (npm run rebuild:native && npm run check:native)",
+    "setup:storage": "scripts/setup-control-plane-storage.sh",
+    "setup:browsers": "playwright install chromium",
+    "launch:dashboard": "scripts/build-and-launch-dashboard.sh",
+    "copy:state": "node scripts/copy-control-plane-state.mjs",
+    "backfill:summary-artifacts": "tsx scripts/backfill-summary-artifact-sections.ts",
+    "audit:duplication": "node scripts/audit-duplication.mjs",
+    "smoke:providers": "tsx src/dev/provider-smoke.ts",
+    "docs:build": "jekyll build --source docs --destination _site",
+    "docs:serve": "rm -rf _site && jekyll serve --config docs/_config.yml,docs/_config.local.yml --source docs --destination _site --host 127.0.0.1 --port 4000",
+    "check:main-promotion": "node scripts/validate-main-promotion.mjs",
+    "test": "node --import tsx --test tests/**/*.ts",
+    "test:full": "node --import tsx --test tests/**/*.ts",
+    "test:targeted": "node scripts/select-ci-tests.mjs --run"
+  },
+  "engines": {
+    "node": ">=26 <27"
+  },
+  "dependencies": {
+    "better-sqlite3": "^12.10.0",
+    "playwright": "^1.60.0",
+    "zod": "^3.24.3"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.12",
+    "@types/node": "^26.1.0",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.3"
+  }
+}

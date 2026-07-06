@@ -1,0 +1,61 @@
+{
+  "schemaVersion": "report.section.v1",
+  "sectionId": "code-quality",
+  "title": "Code Quality Scan",
+  "status": "completed",
+  "result": "fail",
+  "summary": "ExampleCo has a recognizable React and API structure, but core membership and billing paths need stronger tests.",
+  "customerNarrative": "The app is organized around product concepts and can likely be reviewed quickly. The main risk is confidence: high-impact workflows rely on manual behavior checks rather than stored automated evidence.",
+  "narrative": "Status: failed\n\nThe app is organized around product concepts and can likely be reviewed quickly. Internal measurements quality.test-posture and report.section.v1 are omitted from customer output.",
+  "findings": [
+    {
+      "id": "code-001",
+      "severity": "medium",
+      "category": "testing",
+      "title": "Workspace membership tests are missing",
+      "detail": "No test evidence covers role downgrade, removed member access, or cross-workspace ticket access.",
+      "recommendation": "Add API and integration tests for membership mutations and protected ticket actions.",
+      "owner": "Backend",
+      "effort": "1 day",
+      "scoreImpact": "+4 Code",
+      "evidenceRefs": ["evidence-repo-tree", "evidence-test-inventory"]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "evidence-repo-tree",
+      "label": "Repository tree reviewed",
+      "artifactPath": "source/source-manifest.json"
+    },
+    {
+      "id": "evidence-test-inventory",
+      "label": "Test inventory",
+      "artifactPath": "sandbox/test.log"
+    }
+  ],
+  "scores": [
+    {
+      "dimension": "Code",
+      "score": 76,
+      "label": "Mostly coherent with test gaps",
+      "rationale": "Structure is understandable, but critical workflow coverage is thin.",
+      "evidenceRefs": ["evidence-repo-tree", "evidence-test-inventory"]
+    }
+  ],
+  "checklist": [
+    {
+      "label": "Application structure is understandable enough to review.",
+      "status": "pass"
+    },
+    {
+      "label": "Critical paths have automated tests.",
+      "status": "warn",
+      "note": "Membership and billing tests are incomplete.",
+      "evidenceRefs": ["evidence-test-inventory"]
+    }
+  ],
+  "metadata": {
+    "producer": "fixture",
+    "fixture": true
+  }
+}

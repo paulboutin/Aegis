@@ -1,0 +1,41 @@
+{
+  "id": "dashboard-qa",
+  "version": "1.0.0",
+  "description": "Run browser-driven QA for local dashboard and web UI flows, collecting screenshots, DOM state, console/network evidence, and structured findings.",
+  "tools": ["browser.capture-page", "agent.qa-browser"],
+  "promptProfile": "critic",
+  "artifacts": ["qa/report.md", "qa/report.json", "qa/findings.json", "qa/evidence-manifest.json", "qa/browser-capture.json"],
+  "owner": "system",
+  "requiredInputs": ["goal", "targetUrl"],
+  "operatingRules": [
+    "Capture browser evidence before making visual or interaction claims.",
+    "Use authenticated Chrome capture only when the user explicitly opts in and provides a local DevTools endpoint; pass authenticatedChrome.enabled=true and authenticatedChrome.devtoolsEndpoint to browser.capture-page.",
+    "Report console errors, failed network requests, DOM/accessibility state, and screenshot observations separately.",
+    "Treat transient loading states as inconclusive unless the task explicitly targets loading behavior.",
+    "Prefer concrete reproduction steps and artifact paths over broad UI opinions."
+  ],
+  "examples": [
+    "Open a local dashboard page and capture screenshot, DOM, console, and network evidence.",
+    "Verify a workflow builder UI path across desktop and mobile viewports."
+  ],
+  "failureModes": [
+    "Target URL is unavailable or requires authentication not present in the browser context.",
+    "Visual findings are ambiguous without a stable expected state.",
+    "Browser automation captures a loading or transient state instead of the intended screen."
+  ],
+  "lifecycle": {
+    "defaultState": "installed",
+    "requiresReview": false,
+    "reviewStatus": "not-required",
+    "notes": ["Harness-native skill for local UI and dashboard QA."]
+  },
+  "risk": {
+    "level": "medium",
+    "policyClasses": ["read-only", "write-to-workspace"],
+    "externalSideEffects": false,
+    "requiresHumanReview": false
+  },
+  "smoke": {
+    "description": "Covered by browser QA workflow and capability diagnostics tests."
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "id": "provider-eval",
+  "version": "1.0.0",
+  "description": "Evaluate model/provider routing suitability, structured-output reliability, model-call metadata, and provider smoke evidence.",
+  "tools": ["agent.ask", "agent.classifier", "repo.run-check"],
+  "promptProfile": "balanced",
+  "artifacts": ["provider-smoke/result.json", "provider-smoke/result.md", "evals/provider-smoke-verification.json"],
+  "owner": "system",
+  "requiredInputs": ["goal", "workerProvider", "workerModel"],
+  "operatingRules": [
+    "Verify the provider/model actually used, not just the requested routing metadata.",
+    "Treat malformed structured output as a provider suitability failure for structured-output workflows.",
+    "Separate credential/runtime failures from model quality failures.",
+    "Preserve model-call metadata and verifier artifacts for operator inspection."
+  ],
+  "examples": [
+    "Run a provider smoke check and verify a structured JSON response.",
+    "Compare whether a provider advertises the capabilities required by a profile."
+  ],
+  "failureModes": [
+    "Provider credentials are missing or invalid.",
+    "A model returns malformed structured output.",
+    "A model routes successfully but lacks a required capability such as vision or tool use."
+  ],
+  "lifecycle": {
+    "defaultState": "installed",
+    "requiresReview": false,
+    "reviewStatus": "not-required",
+    "notes": ["Harness-native skill for provider smoke and routing checks."]
+  },
+  "risk": {
+    "level": "low",
+    "policyClasses": ["read-only", "write-to-workspace"],
+    "externalSideEffects": false,
+    "requiresHumanReview": false
+  },
+  "smoke": {
+    "description": "Covered by provider smoke workflow tests."
+  }
+}

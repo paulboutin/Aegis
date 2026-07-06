@@ -1,0 +1,43 @@
+name: Feature request
+description: Suggest a new capability or improvement.
+title: "[Feature]: "
+labels:
+  - enhancement
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What workflow or user problem should this solve?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: Describe the behavior you want.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+  - type: checkboxes
+    id: areas
+    attributes:
+      label: Product area
+      options:
+        - label: Agent runtime
+        - label: Dashboard
+        - label: Workflow builder
+        - label: Connectors
+        - label: Planner
+        - label: Research
+        - label: Models/providers
+        - label: Security/policy
+        - label: Documentation
+  - type: textarea
+    id: risk
+    attributes:
+      label: Risk and policy notes
+      description: Note any approval, security, credential, network, privacy, or migration implications.

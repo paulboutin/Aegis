@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agent-harness.local/schemas/workflow-template.schema.json",
+  "title": "WorkflowTemplate",
+  "type": "object",
+  "required": ["id", "version", "stages", "roles", "taskTemplates", "allowedTools", "verifierConfig", "approvalRules"],
+  "properties": {
+    "id": { "type": "string" },
+    "version": { "type": "string" },
+    "stages": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 1
+    },
+    "roles": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 1
+    },
+    "taskTemplates": {
+      "type": "array",
+      "items": { "type": "object" }
+    },
+    "allowedTools": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "verifierConfig": {
+      "type": "object"
+    },
+    "approvalRules": {
+      "type": "array",
+      "items": { "type": "object" }
+    }
+  },
+  "additionalProperties": false
+}
+

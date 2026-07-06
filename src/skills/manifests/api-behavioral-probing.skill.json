@@ -1,0 +1,40 @@
+{
+  "id": "api-behavioral-probing",
+  "version": "1.0.0",
+  "description": "Run bounded read-only HTTP, header, and CORS checks against explicitly authorized targets.",
+  "tools": ["security.http-probe", "security.header-check", "security.cors-check", "security.scope-validate"],
+  "promptProfile": "critic",
+  "artifacts": ["pentest/evidence/http-probes.json", "pentest/evidence/header-checks.json", "pentest/evidence/cors-checks.json"],
+  "owner": "system",
+  "requiredInputs": ["targetUrls", "authorizedHosts"],
+  "operatingRules": [
+    "Probe only URLs that pass scope validation.",
+    "Use GET, HEAD, and conservative OPTIONS checks only.",
+    "Respect provided rate limits and exclusions.",
+    "Save response evidence before making findings."
+  ],
+  "examples": [
+    "Check security headers and CORS behavior for staging endpoints.",
+    "Collect low-rate HTTP response evidence for public unauthenticated routes."
+  ],
+  "failureModes": [
+    "Target is outside authorized host scope.",
+    "Network target is unavailable.",
+    "CORS or header findings cannot be reproduced from saved evidence."
+  ],
+  "lifecycle": {
+    "defaultState": "installed",
+    "requiresReview": false,
+    "reviewStatus": "not-required",
+    "notes": ["Harness-native skill for safe API and HTTP probing."]
+  },
+  "risk": {
+    "level": "medium",
+    "policyClasses": ["read-only", "write-to-workspace"],
+    "externalSideEffects": false,
+    "requiresHumanReview": false
+  },
+  "smoke": {
+    "description": "Covered by security primitive tests."
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "id": "repo-map",
+  "version": "1.0.0",
+  "description": "Build a compact repository map before planning, review, or read-only codebase analysis so downstream work is grounded in observed files, contracts, and likely ownership boundaries.",
+  "tools": ["repo.list-files", "repo.read-text", "repo.diff"],
+  "promptProfile": "force",
+  "artifacts": ["analysis/repo-map.md", "analysis/repo-map.json"],
+  "owner": "system",
+  "requiredInputs": ["goal", "repoPath"],
+  "operatingRules": [
+    "Start with file discovery, then read only the files needed to explain the requested area.",
+    "Identify entrypoints, tests, schemas/contracts, state boundaries, and risky ownership assumptions.",
+    "Keep the map compact enough to guide downstream work without becoming a full audit.",
+    "Mark inferred relationships as inferred unless confirmed by code reads."
+  ],
+  "examples": [
+    "Map relevant files, tests, entrypoints, and ownership boundaries before a coding plan.",
+    "Inspect a repository and produce a concise architecture/index packet for a reviewer."
+  ],
+  "failureModes": [
+    "Repository is too large for a single compact map without scope narrowing.",
+    "Important generated or vendored files are mistaken for source ownership.",
+    "File naming suggests a relationship that is not confirmed by code reads."
+  ],
+  "lifecycle": {
+    "defaultState": "installed",
+    "requiresReview": false,
+    "reviewStatus": "not-required",
+    "notes": ["Harness-native skill for codebase orientation and planning."]
+  },
+  "risk": {
+    "level": "low",
+    "policyClasses": ["read-only"],
+    "externalSideEffects": false,
+    "requiresHumanReview": false
+  },
+  "smoke": {
+    "description": "Covered by profile-to-skill inventory tests."
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "id": "security-test-planning",
+  "version": "1.0.0",
+  "description": "Turn validated attack-surface scope into a bounded security test plan with safe checks and explicit non-goals.",
+  "tools": ["security.scope-validate", "agent.delegate", "data.template", "data.validate-schema", "flow.branch", "flow.filter"],
+  "promptProfile": "critic",
+  "artifacts": ["pentest/test-plan.json", "pentest/test-plan.md"],
+  "owner": "system",
+  "requiredInputs": ["goal", "scopeArtifact"],
+  "operatingRules": [
+    "Treat missing authorization, production-only credentials, and destructive paths as blockers.",
+    "Prefer safe observations before active probing.",
+    "Group checks by OWASP/API/auth/session/header/CORS/dependency/secret categories.",
+    "Define evidence requirements for every planned check."
+  ],
+  "examples": [
+    "Build a safe test plan for a staging app with one test user.",
+    "Convert an attack-surface map into ordered checks and evidence artifacts."
+  ],
+  "failureModes": [
+    "The attack-surface artifact is missing or blocked.",
+    "The requested checks require destructive or unapproved payloads.",
+    "The plan lacks evidence paths for validation."
+  ],
+  "lifecycle": {
+    "defaultState": "installed",
+    "requiresReview": false,
+    "reviewStatus": "not-required",
+    "notes": ["Harness-native skill for pentest test planning."]
+  },
+  "risk": {
+    "level": "medium",
+    "policyClasses": ["read-only", "write-to-workspace"],
+    "externalSideEffects": false,
+    "requiresHumanReview": false
+  },
+  "smoke": {
+    "description": "Covered by skill registry and workflow template tests."
+  }
+}

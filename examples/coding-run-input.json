@@ -1,0 +1,10 @@
+{
+  "workflowTemplateId": "coding-implementation",
+  "goal": "Implement a thin coding workflow harness that writes artifacts and runs a deterministic verifier.",
+  "repoPath": ".",
+  "verifier": {
+    "command": ["node", "-e", "process.exit(0)"]
+  },
+  "requestExternalWrite": false
+}
+

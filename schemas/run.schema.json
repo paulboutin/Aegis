@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agent-harness.local/schemas/run.schema.json",
+  "title": "Run",
+  "type": "object",
+  "required": ["id", "workflowTemplateId", "status", "currentStage", "goal", "workspacePath", "createdAt", "updatedAt"],
+  "properties": {
+    "id": { "type": "string" },
+    "workflowTemplateId": { "type": "string" },
+    "status": { "type": "string" },
+    "currentStage": { "type": "string" },
+    "goal": { "type": "string" },
+    "workspacePath": { "type": "string" },
+    "createdAt": { "type": "string" },
+    "updatedAt": { "type": "string" }
+  },
+  "additionalProperties": false
+}
+

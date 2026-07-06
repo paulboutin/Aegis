@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "report.section.v1",
+  "sectionId": "code-quality",
+  "title": "Code Quality Scan",
+  "status": "completed",
+  "result": "fail",
+  "summary": "report.section.v1",
+  "customerNarrative": "",
+  "narrative": "report.section.v1",
+  "findings": [],
+  "evidence": [
+    {
+      "id": "placeholder-evidence",
+      "label": "Placeholder evidence",
+      "artifactPath": "work/result.md"
+    }
+  ],
+  "scores": [
+    {
+      "dimension": "Code Quality Scan",
+      "score": 75,
+      "label": "Placeholder score",
+      "rationale": "report.section.v1"
+    }
+  ],
+  "checklist": [
+    {
+      "label": "Native report.section.v1 artifact was emitted.",
+      "status": "pass"
+    }
+  ]
+}

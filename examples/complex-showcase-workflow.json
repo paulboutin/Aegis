@@ -1,0 +1,330 @@
+{
+  "schemaVersion": 1,
+  "name": "Showcase: gated AI triage with routed handoff",
+  "selectedTemplateId": "",
+  "copilotPrompt": "Demo workflow for import testing: seed a request payload, filter invalid requests, branch by priority, let an agent use tools, queue coordinator work through a specialized action node, merge routed results, and publish dashboard notifications.",
+  "workflowProvider": "codex",
+  "workflowModel": "",
+  "nodes": [
+    {
+      "id": "node-note-overview-0",
+      "type": "note",
+      "role": "workflow.note",
+      "label": "What this demo shows",
+      "objective": "Document the workflow at a glance.",
+      "x": 410,
+      "y": 150,
+      "config": {
+        "body": "This workflow is intentionally showy: it seeds a request, gates it with a filter, routes it through a branch, lets an agent use tools, queues coordinator work, merges routed outcomes, and writes dashboard notifications.",
+        "tone": "info"
+      }
+    },
+    {
+      "id": "node-trigger-manual-1",
+      "type": "trigger",
+      "role": "trigger.manual",
+      "label": "Manual demo run",
+      "objective": "Start the showcase workflow from the workflow screen.",
+      "x": 120,
+      "y": 160,
+      "config": {}
+    },
+    {
+      "id": "node-seed-payload-2",
+      "type": "action",
+      "role": "data.template",
+      "label": "Seed request payload",
+      "objective": "Create a deterministic payload so branch and filter behavior is easy to test after import.",
+      "x": 120,
+      "y": 340,
+      "config": {
+        "template": "{ \"status\": \"ready\", \"priority\": \"high\", \"projectName\": \"TestSite\", \"request\": \"Add a connector smoke-test panel that summarizes OAuth account status, scopes, and last API check result.\", \"requestType\": \"project-work\", \"trustedSender\": true, \"requiresWrite\": false, \"tags\": [\"connectors\", \"demo\", \"workflow-import\"] }",
+        "variables": "{}",
+        "outputType": "json"
+      }
+    },
+    {
+      "id": "node-note-flow-12",
+      "type": "note",
+      "role": "workflow.note",
+      "label": "Filter and branch",
+      "objective": "Explain the routing controls.",
+      "x": 430,
+      "y": 490,
+      "config": {
+        "body": "The filter only lets ready payloads continue. The branch then sends high-priority work to AI triage and normal-priority work to a lightweight notification route.",
+        "tone": "success"
+      }
+    },
+    {
+      "id": "node-filter-ready-3",
+      "type": "action",
+      "role": "flow.filter",
+      "label": "Only ready requests",
+      "objective": "Stop the main path unless the seeded request is ready.",
+      "x": 120,
+      "y": 520,
+      "config": {
+        "inputPath": "previous.output",
+        "conditionPath": "status",
+        "operator": "equals",
+        "value": "ready",
+        "predicate": "status equals ready",
+        "emptyResultBehavior": "filtered",
+        "passedRoute": "success"
+      }
+    },
+    {
+      "id": "node-branch-priority-4",
+      "type": "action",
+      "role": "flow.branch",
+      "label": "Route by priority",
+      "objective": "Send high priority requests through AI triage and coordinator handoff while normal requests only notify the dashboard.",
+      "x": 120,
+      "y": 700,
+      "config": {
+        "inputPath": "previous.output",
+        "conditionPath": "priority",
+        "operator": "equals",
+        "value": "high",
+        "branchId": "high",
+        "branchLabel": "High priority",
+        "defaultBranch": "normal",
+        "branches": [
+          {
+            "id": "high",
+            "label": "High priority",
+            "condition": {
+              "path": "priority",
+              "operator": "equals",
+              "value": "high"
+            }
+          },
+          {
+            "id": "normal",
+            "label": "Normal priority",
+            "condition": {
+              "path": "priority",
+              "operator": "notEquals",
+              "value": "high"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "node-note-agent-13",
+      "type": "note",
+      "role": "workflow.note",
+      "label": "Agent tool loop",
+      "objective": "Explain the agent configuration.",
+      "x": 760,
+      "y": 610,
+      "config": {
+        "body": "The agent has model, knowledge, template, schema validation, and artifact-read tools selected. It should produce structured projectName/request fields before the specialized coordinator action handles queueing.",
+        "tone": "warning"
+      }
+    },
+    {
+      "id": "node-ai-triage-5",
+      "type": "agent",
+      "role": "agent.delegate",
+      "label": "AI triage with tools",
+      "objective": "Inspect the routed request, decide whether it should become coordinator project work, and return structured fields: projectName, request, priority, summary, and recommendedNextStep. Use the selected tools only when they materially improve the triage result.",
+      "x": 520,
+      "y": 640,
+      "provider": "codex",
+      "model": "",
+      "promptProfile": "",
+      "approvalPolicyClass": "",
+      "memory": "Project memory",
+      "tools": [
+        "model:generate",
+        "knowledge.search",
+        "data.template",
+        "data.validate-schema",
+        "artifact.read"
+      ],
+      "outputFormatter": "Structured JSON",
+      "config": {
+        "agentRole": "workflow-agent",
+        "objective": "Classify and enrich the high-priority request before coordinator handoff.",
+        "tools": [
+          "model:generate",
+          "knowledge.search",
+          "data.template",
+          "data.validate-schema",
+          "artifact.read"
+        ],
+        "inputPath": "previous",
+        "outputSchema": "{ \"type\": \"object\", \"required\": [\"projectName\", \"request\", \"priority\", \"recommendedNextStep\"], \"properties\": { \"projectName\": { \"type\": \"string\" }, \"request\": { \"type\": \"string\" }, \"priority\": { \"type\": \"string\" }, \"summary\": { \"type\": \"string\" }, \"recommendedNextStep\": { \"type\": \"string\" } } }"
+      }
+    },
+    {
+      "id": "node-queue-coordinator-6",
+      "type": "action",
+      "role": "coordinator.queue-from-request",
+      "label": "Queue coordinator work",
+      "objective": "Queue implementation work from the triage result as a deterministic coordinator action.",
+      "x": 520,
+      "y": 830,
+      "config": {
+        "projectNamePath": "previous.projectName",
+        "projectName": "TestSite",
+        "requestPath": "previous.request",
+        "request": "Add a connector smoke-test panel that summarizes OAuth account status, scopes, and last API check result.",
+        "workflowTemplate": "single-agent-coding",
+        "requestExternalWrite": false,
+        "autoApplyRepoWrite": false,
+        "trustedRepoWriteAccess": [],
+        "defaultProjectName": "TestSite"
+      }
+    },
+    {
+      "id": "node-high-notify-7",
+      "type": "notification",
+      "role": "notify.dashboard",
+      "label": "High priority notification",
+      "objective": "Tell the operator that high-priority work was queued.",
+      "x": 520,
+      "y": 1020,
+      "config": {
+        "title": "High priority request queued",
+        "titlePath": "previous.projectName",
+        "message": "Coordinator work was queued from the high-priority route.",
+        "messagePath": "previous.request",
+        "severity": "warning"
+      }
+    },
+    {
+      "id": "node-normal-notify-8",
+      "type": "notification",
+      "role": "notify.dashboard",
+      "label": "Normal priority notification",
+      "objective": "Publish a lightweight notification for requests that do not need coordinator queueing.",
+      "x": 900,
+      "y": 760,
+      "config": {
+        "title": "Normal request routed",
+        "message": "The request did not match the high-priority route, so it was logged without coordinator queueing.",
+        "severity": "info"
+      }
+    },
+    {
+      "id": "node-filtered-notify-9",
+      "type": "notification",
+      "role": "notify.dashboard",
+      "label": "Filtered request notification",
+      "objective": "Publish a dashboard notice when the request is not ready for downstream work.",
+      "x": 900,
+      "y": 520,
+      "config": {
+        "title": "Request filtered",
+        "message": "The payload did not pass the ready-request filter.",
+        "severity": "info"
+      }
+    },
+    {
+      "id": "node-merge-routes-10",
+      "type": "action",
+      "role": "flow.merge",
+      "label": "Merge routed results",
+      "objective": "Fan routed outcomes back into one result for the final dashboard summary.",
+      "x": 520,
+      "y": 1210,
+      "config": {
+        "strategy": "array",
+        "mergeStrategy": "array",
+        "conflictBehavior": "last-write-wins"
+      }
+    },
+    {
+      "id": "node-final-summary-11",
+      "type": "notification",
+      "role": "notify.dashboard",
+      "label": "Final route summary",
+      "objective": "Show the final merged workflow result in the dashboard.",
+      "x": 520,
+      "y": 1390,
+      "config": {
+        "title": "Showcase workflow completed",
+        "message": "The import-demo workflow completed. Open run details to inspect filter, branch, agent tools, coordinator handoff, merge, and notifications.",
+        "severity": "info"
+      }
+    }
+  ],
+  "connectors": [
+    {
+      "from": "node-note-overview-0",
+      "to": "node-trigger-manual-1",
+      "label": "explains"
+    },
+    {
+      "from": "node-trigger-manual-1",
+      "to": "node-seed-payload-2"
+    },
+    {
+      "from": "node-note-flow-12",
+      "to": "node-filter-ready-3",
+      "label": "explains"
+    },
+    {
+      "from": "node-seed-payload-2",
+      "to": "node-filter-ready-3"
+    },
+    {
+      "from": "node-filter-ready-3",
+      "to": "node-branch-priority-4"
+    },
+    {
+      "from": "node-filter-ready-3",
+      "to": "node-filtered-notify-9",
+      "label": "filtered"
+    },
+    {
+      "from": "node-note-agent-13",
+      "to": "node-ai-triage-5",
+      "label": "explains"
+    },
+    {
+      "from": "node-branch-priority-4",
+      "to": "node-ai-triage-5",
+      "label": "high"
+    },
+    {
+      "from": "node-branch-priority-4",
+      "to": "node-normal-notify-8",
+      "label": "normal"
+    },
+    {
+      "from": "node-ai-triage-5",
+      "to": "node-queue-coordinator-6"
+    },
+    {
+      "from": "node-queue-coordinator-6",
+      "to": "node-high-notify-7"
+    },
+    {
+      "from": "node-high-notify-7",
+      "to": "node-merge-routes-10"
+    },
+    {
+      "from": "node-normal-notify-8",
+      "to": "node-merge-routes-10"
+    },
+    {
+      "from": "node-merge-routes-10",
+      "to": "node-final-summary-11"
+    }
+  ],
+  "runtime": {
+    "active": false,
+    "status": "inactive"
+  },
+  "runHistory": [],
+  "template": {
+    "id": "complex-showcase-import",
+    "name": "Complex showcase import",
+    "description": "Demonstrates filter, branch, agent tools, a coordinator action, merge, and notifications."
+  }
+}

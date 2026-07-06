@@ -1,0 +1,52 @@
+{
+  "schemaVersion": "reportops.order.v1",
+  "type": "reportops.order.created",
+  "orderId": "REPORTOPS-2026-0001",
+  "createdAt": "2026-06-07T17:00:00.000Z",
+  "source": {
+    "system": "ReportOps",
+    "channel": "email"
+  },
+  "contact": {
+    "name": "Jordan Lee",
+    "email": "jordan@example.com",
+    "businessName": "ExampleCo Labs",
+    "contactRole": "Founder",
+    "companyUrl": "https://exampleco.example"
+  },
+  "review": {
+    "plan": "signal-scan",
+    "reportProfile": "reportops-signal-scan-v1",
+    "upgrades": ["founder-call"],
+    "details": {
+      "kind": "signal-scan",
+      "signalScanTiming": "48-hour scan window",
+      "signalScanFocus": "What are the top technical risks?",
+      "knownConcerns": "Generated auth middleware and sparse tests around workspace isolation."
+    }
+  },
+  "product": {
+    "appUrl": "https://app.exampleco.example",
+    "appType": "SaaS web app",
+    "dataSensitivity": "Customer PII",
+    "source": {
+      "method": "repo",
+      "repoUrl": "https://github.com/exampleco/app",
+      "privateRepo": true,
+      "repoAccessNotes": "Read-only invite will be sent to the ReportOps reviewer account."
+    }
+  },
+  "access": {
+    "database": {
+      "available": false
+    },
+    "nda": {
+      "required": false
+    }
+  },
+  "delivery": {
+    "replyTo": "jordan@example.com",
+    "subject": "ReportOps Signal Scan report for ExampleCo",
+    "preferredDelivery": "gmail-draft"
+  }
+}

@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% if page.title %}{{ page.title }} - {% endif %}{{ site.title }}</title>
+    <meta name="description" content="{{ page.description | default: site.description }}">
+    <link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}">
+    {% if page.mermaid %}
+    <script type="module">
+      import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs";
+      mermaid.initialize({
+        startOnLoad: true,
+        theme: "base",
+        themeVariables: {
+          background: "#101216",
+          primaryColor: "#151922",
+          primaryTextColor: "#f2f4f8",
+          primaryBorderColor: "#586174",
+          lineColor: "#8d99ad",
+          secondaryColor: "#0c0e12",
+          tertiaryColor: "#07090d",
+          fontFamily: "Inter, ui-sans-serif, system-ui, sans-serif"
+        }
+      });
+    </script>
+    {% endif %}
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="{{ '/' | relative_url }}" aria-label="Aegis documentation home">
+        <span class="brand-mark"><img src="{{ '/assets/aegis-mark.svg' | relative_url }}" alt="" aria-hidden="true"></span>
+        <span>
+          <strong>AEGIS</strong>
+          <em>DOCS</em>
+        </span>
+      </a>
+      <nav class="top-nav" aria-label="Primary">
+        <a {% if page.url == '/guides/getting-started.html' or page.url == '/' %}class="active"{% endif %} href="{{ '/guides/getting-started.html' | relative_url }}" data-label="Start">Start</a>
+        <a {% if page.url contains '/how-to/' %}class="active"{% endif %} href="{{ '/how-to/project-environment.html' | relative_url }}" data-label="How To">How To</a>
+        <a {% if page.url == '/guides/workflows.html' %}class="active"{% endif %} href="{{ '/guides/workflows.html' | relative_url }}" data-label="Workflows">Workflows</a>
+        <a {% if page.url == '/guides/security.html' %}class="active"{% endif %} href="{{ '/guides/security.html' | relative_url }}" data-label="Security">Security</a>
+        <a {% if page.url == '/legal/licensing.html' %}class="active"{% endif %} href="{{ '/legal/licensing.html' | relative_url }}" data-label="License">License</a>
+        <a href="https://github.com/paulboutin/Aegis" data-label="GitHub">GitHub</a>
+      </nav>
+    </header>
+    <div class="site-shell">
+      <aside class="side-nav" aria-label="Documentation">
+        <p>Guides</p>
+        <a {% if page.url == '/guides/getting-started.html' or page.url == '/' %}class="active"{% endif %} href="{{ '/guides/getting-started.html' | relative_url }}">Getting started</a>
+        <a {% if page.url == '/guides/installation.html' %}class="active"{% endif %} href="{{ '/guides/installation.html' | relative_url }}">Installation</a>
+        <a {% if page.url == '/guides/concepts.html' %}class="active"{% endif %} href="{{ '/guides/concepts.html' | relative_url }}">Core concepts</a>
+        <a {% if page.url == '/guides/capability-inventory.html' %}class="active"{% endif %} href="{{ '/guides/capability-inventory.html' | relative_url }}">Capability inventory</a>
+        <a {% if page.url == '/guides/workflows.html' %}class="active"{% endif %} href="{{ '/guides/workflows.html' | relative_url }}">Workflows</a>
+        <a {% if page.url == '/guides/connectors.html' %}class="active"{% endif %} href="{{ '/guides/connectors.html' | relative_url }}">Connectors</a>
+        <a {% if page.url == '/guides/security.html' %}class="active"{% endif %} href="{{ '/guides/security.html' | relative_url }}">Security</a>
+        <a {% if page.url == '/guides/deployment.html' %}class="active"{% endif %} href="{{ '/guides/deployment.html' | relative_url }}">Deployment</a>
+        <p>How To</p>
+        <a {% if page.url == '/how-to/project-environment.html' %}class="active"{% endif %} href="{{ '/how-to/project-environment.html' | relative_url }}">Prepare a project</a>
+        <a {% if page.url == '/how-to/model-providers.html' %}class="active"{% endif %} href="{{ '/how-to/model-providers.html' | relative_url }}">Model providers</a>
+        <a {% if page.url == '/how-to/accounts-connectors.html' %}class="active"{% endif %} href="{{ '/how-to/accounts-connectors.html' | relative_url }}">Accounts and connectors</a>
+        <a {% if page.url == '/how-to/dashboard.html' %}class="active"{% endif %} href="{{ '/how-to/dashboard.html' | relative_url }}">Set up dashboard</a>
+        <a {% if page.url == '/how-to/settings-walkthrough.html' %}class="active"{% endif %} href="{{ '/how-to/settings-walkthrough.html' | relative_url }}">Settings walkthrough</a>
+        <a {% if page.url == '/how-to/workflow-from-scratch.html' %}class="active"{% endif %} href="{{ '/how-to/workflow-from-scratch.html' | relative_url }}">Build a workflow</a>
+        <a {% if page.url == '/how-to/workflow-assistant.html' %}class="active"{% endif %} href="{{ '/how-to/workflow-assistant.html' | relative_url }}">Use workflow assistant</a>
+        <a {% if page.url == '/how-to/automations.html' %}class="active"{% endif %} href="{{ '/how-to/automations.html' | relative_url }}">Create automations</a>
+        <a {% if page.url == '/how-to/skills.html' %}class="active"{% endif %} href="{{ '/how-to/skills.html' | relative_url }}">Create skills</a>
+        <a {% if page.url == '/how-to/approve-change.html' %}class="active"{% endif %} href="{{ '/how-to/approve-change.html' | relative_url }}">Approve a change</a>
+        <a {% if page.url == '/how-to/inspect-run-artifacts.html' %}class="active"{% endif %} href="{{ '/how-to/inspect-run-artifacts.html' | relative_url }}">Inspect runs</a>
+        <p>Architecture</p>
+        <a {% if page.url == '/architecture/overview.html' %}class="active"{% endif %} href="{{ '/architecture/overview.html' | relative_url }}">Overview</a>
+        <a {% if page.url == '/architecture/runtime.html' %}class="active"{% endif %} href="{{ '/architecture/runtime.html' | relative_url }}">Runtime</a>
+        <a {% if page.url == '/architecture/source-map.html' %}class="active"{% endif %} href="{{ '/architecture/source-map.html' | relative_url }}">Source map</a>
+        <a {% if page.url == '/architecture/api.html' %}class="active"{% endif %} href="{{ '/architecture/api.html' | relative_url }}">API</a>
+        <a {% if page.url == '/architecture/model-backed-coordinator.html' %}class="active"{% endif %} href="{{ '/architecture/model-backed-coordinator.html' | relative_url }}">Model coordinator</a>
+        <a {% if page.url == '/architecture/operator-contracts.html' %}class="active"{% endif %} href="{{ '/architecture/operator-contracts.html' | relative_url }}">Operator contracts</a>
+        <a {% if page.url == '/architecture/headless-agent-client.html' %}class="active"{% endif %} href="{{ '/architecture/headless-agent-client.html' | relative_url }}">Headless client</a>
+        <p>Operations</p>
+        <a {% if page.url == '/operations/cli-reference.html' %}class="active"{% endif %} href="{{ '/operations/cli-reference.html' | relative_url }}">CLI reference</a>
+        <a {% if page.url == '/operations/local-macos-service.html' %}class="active"{% endif %} href="{{ '/operations/local-macos-service.html' | relative_url }}">Local macOS service</a>
+        <a {% if page.url == '/operations/migration-runbook.html' %}class="active"{% endif %} href="{{ '/operations/migration-runbook.html' | relative_url }}">Migration runbook</a>
+        <a {% if page.url == '/operations/provider-smoke-runbook.html' %}class="active"{% endif %} href="{{ '/operations/provider-smoke-runbook.html' | relative_url }}">Provider smoke runbook</a>
+        <a {% if page.url == '/operations/github-pages.html' %}class="active"{% endif %} href="{{ '/operations/github-pages.html' | relative_url }}">Docs deployment</a>
+        <a {% if page.url == '/operations/github-branch-protection.html' %}class="active"{% endif %} href="{{ '/operations/github-branch-protection.html' | relative_url }}">Branch protection</a>
+        <p>Legal</p>
+        <a {% if page.url == '/legal/licensing.html' %}class="active"{% endif %} href="{{ '/legal/licensing.html' | relative_url }}">Licensing</a>
+      </aside>
+      <main class="content">
+        {{ content }}
+      </main>
+    </div>
+    <footer class="site-footer">
+      <span>Aegis is source-available/fair-code, not OSI-approved open source.</span>
+      <a href="https://buymeacoffee.com/pboutin">Support development</a>
+    </footer>
+  </body>
+</html>

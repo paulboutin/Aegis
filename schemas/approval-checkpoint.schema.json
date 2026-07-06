@@ -1,0 +1,148 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agent-harness.local/schemas/approval-checkpoint.schema.json",
+  "title": "ApprovalCheckpoint",
+  "type": "object",
+  "required": [
+    "id",
+    "runId",
+    "actionType",
+    "actionClass",
+    "riskLevel",
+    "reason",
+    "evidence",
+    "policyDecision",
+    "status",
+    "timestamps"
+  ],
+  "properties": {
+    "id": { "type": "string" },
+    "runId": { "type": "string" },
+    "actionType": { "type": "string" },
+    "actionClass": { "type": "string" },
+    "riskLevel": { "type": "string" },
+    "reason": { "type": "string" },
+    "evidence": {
+      "oneOf": [
+        { "$ref": "#/$defs/repoWritePatchBundleEvidence" },
+        { "$ref": "#/$defs/externalWriteArtifactEvidence" },
+        { "$ref": "#/$defs/genericEvidence" }
+      ]
+    },
+    "policyDecision": { "type": "object" },
+    "status": { "type": "string" },
+    "reviewerDecision": { "type": "string" },
+    "timestamps": { "type": "object", "additionalProperties": { "type": "string" } }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "repoWritePatchBundleEvidence": {
+      "type": "object",
+      "required": [
+        "evidenceKind",
+        "evidenceVersion",
+        "requestedArtifact",
+        "patchBundleArtifact",
+        "patchArtifact",
+        "scopeReportArtifact",
+        "patchBundleHash",
+        "scopeMetadata",
+        "riskLabels",
+        "fileCount",
+        "contentBytes",
+        "files",
+        "scope"
+      ],
+      "properties": {
+        "evidenceKind": { "const": "repo-write-patch-bundle" },
+        "evidenceVersion": { "const": "1.0" },
+        "requestedArtifact": { "type": "string" },
+        "patchBundleArtifact": { "type": "string" },
+        "patchArtifact": { "type": "string" },
+        "scopeReportArtifact": { "type": "string" },
+        "patchBundleHash": { "type": "string" },
+        "scopeMetadata": { "$ref": "#/$defs/repoWriteScopeMetadata" },
+        "riskLabels": { "type": "array", "items": { "type": "string" } },
+        "fileCount": { "type": "integer", "minimum": 0 },
+        "contentBytes": { "type": "integer", "minimum": 0 },
+        "files": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/repoWriteEvidenceFile" }
+        },
+        "scope": { "type": "string" },
+        "policy": { "type": "object" }
+      },
+      "additionalProperties": false
+    },
+    "externalWriteArtifactEvidence": {
+      "type": "object",
+      "required": ["evidenceKind", "evidenceVersion", "requestedArtifact", "scope"],
+      "properties": {
+        "evidenceKind": { "const": "external-write-artifact" },
+        "evidenceVersion": { "const": "1.0" },
+        "requestedArtifact": { "type": "string" },
+        "scope": { "type": "string" },
+        "policy": { "type": "object" }
+      },
+      "additionalProperties": false
+    },
+    "genericEvidence": {
+      "type": "object",
+      "properties": {
+        "evidenceKind": { "const": "generic" },
+        "evidenceVersion": { "type": "string" }
+      },
+      "additionalProperties": true
+    },
+    "repoWriteScopeMetadata": {
+      "type": "object",
+      "required": [
+        "workflowTemplateId",
+        "mode",
+        "allowedPathRules",
+        "blockedPathRules",
+        "requiredCommands",
+        "rollbackNotes",
+        "riskLabels",
+        "files"
+      ],
+      "properties": {
+        "workflowTemplateId": { "type": "string" },
+        "mode": { "enum": ["standard", "self-development"] },
+        "baseGitCommit": { "type": "string" },
+        "baseGitTree": { "type": "string" },
+        "allowedPathRules": { "type": "array", "items": { "type": "string" } },
+        "blockedPathRules": { "type": "array", "items": { "type": "string" } },
+        "requiredCommands": { "type": "array", "items": { "type": "string" } },
+        "rollbackNotes": { "type": "array", "items": { "type": "string" } },
+        "riskLabels": { "type": "array", "items": { "type": "string" } },
+        "files": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["path", "allowed", "blocked", "riskLabels"],
+            "properties": {
+              "path": { "type": "string" },
+              "allowed": { "type": "boolean" },
+              "blocked": { "type": "boolean" },
+              "riskLabels": { "type": "array", "items": { "type": "string" } }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "repoWriteEvidenceFile": {
+      "type": "object",
+      "required": ["path", "beforeSha256", "afterSha256", "operation"],
+      "properties": {
+        "path": { "type": "string" },
+        "beforeSha256": { "type": "string" },
+        "afterSha256": { "type": "string" },
+        "operation": { "enum": ["create", "modify"] }
+      },
+      "additionalProperties": false
+    }
+  }
+}

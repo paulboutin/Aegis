@@ -1,0 +1,46 @@
+{
+  "schemaVersion": "report.section.v1",
+  "sectionId": "launch-workflow-risk",
+  "title": "Launch Workflow Risk",
+  "status": "completed",
+  "result": "fail",
+  "summary": "Launch risk is high because the first-run auth path has no fallback.",
+  "customerNarrativeParagraphs": [
+    "Launch risk is high because the first-run auth path depends on one popup-based sign-in flow.",
+    "The immediate fix is to add a redirect fallback and rerun the launch workflow review."
+  ],
+  "findings": [
+    {
+      "id": "auth-fallback",
+      "severity": "high",
+      "category": "launch",
+      "title": "First-run auth has no fallback.",
+      "detail": "The launch path depends on one popup-based sign-in flow, so blocked popups can stop onboarding.",
+      "recommendation": "Add redirect-based OAuth fallback and popup-blocked guidance before launch.",
+      "evidenceRefs": ["auth-evidence"]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "auth-evidence",
+      "label": "Login path review",
+      "artifactPath": "work/result.md",
+      "note": "The analysis reviewed the launch workflow."
+    }
+  ],
+  "scores": [
+    {
+      "dimension": "Launch readiness",
+      "score": 42,
+      "label": "Launch risk",
+      "rationale": "A high-risk first-run blocker remains."
+    }
+  ],
+  "checklist": [
+    {
+      "label": "Auth fallback reviewed",
+      "status": "fail",
+      "note": "No fallback was present."
+    }
+  ]
+}

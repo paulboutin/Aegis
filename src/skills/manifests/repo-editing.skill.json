@@ -1,0 +1,40 @@
+{
+  "id": "repo-editing",
+  "version": "1.0.0",
+  "description": "Inspect repo files, propose bounded edits, apply approved writes, and capture diffs and checks for coding runs.",
+  "tools": ["repo.list-files", "repo.read-text", "repo.write-text", "repo.diff", "repo.run-check"],
+  "promptProfile": "balanced",
+  "artifacts": ["work/implementation.md", "work/proposed-edits.json", "work/applied-diff.patch", "evals/verifier.txt"],
+  "owner": "system",
+  "requiredInputs": ["goal", "repoPath", "verifierCommand"],
+  "operatingRules": [
+    "Inspect relevant files and existing conventions before proposing edits.",
+    "Keep proposed changes scoped to the requested behavior and active file boundaries.",
+    "Use patch-bundle evidence and verifier output to justify repo-write readiness.",
+    "Never treat generated or unrelated dirty worktree changes as yours to revert."
+  ],
+  "examples": [
+    "Inspect a repository, propose a focused patch bundle, run checks, and report verifier evidence.",
+    "Apply exact approved repo edits inside a bounded coding workflow."
+  ],
+  "failureModes": [
+    "Verifier command fails or times out.",
+    "Patch bundle no longer matches current repository hashes.",
+    "Requested files are outside the allowed workspace boundary."
+  ],
+  "lifecycle": {
+    "defaultState": "installed",
+    "requiresReview": false,
+    "reviewStatus": "not-required",
+    "notes": ["Built-in skill manifest shipped with Aegis."]
+  },
+  "risk": {
+    "level": "high",
+    "policyClasses": ["read-only", "repo-write-requires-approval"],
+    "externalSideEffects": false,
+    "requiresHumanReview": false
+  },
+  "smoke": {
+    "description": "Covered by coding workflow verifier and repo-write approval tests."
+  }
+}

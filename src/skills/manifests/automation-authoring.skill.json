@@ -1,0 +1,40 @@
+{
+  "id": "automation-authoring",
+  "version": "1.0.0",
+  "description": "Turn natural-language automation requests into bounded workflow definitions, dry-run evidence, connector assumptions, and coordinator handoff records.",
+  "tools": ["agent.coordinator-handoff", "coordinator.queue-from-request", "data.template", "data.validate-schema", "flow.filter", "flow.loop", "gmail.search-messages", "gmail.read-message", "email.parse-work-request", "notify.dashboard"],
+  "promptProfile": "balanced",
+  "artifacts": ["workflows/draft-workflow.json", "workflows/dry-run.md", "workflows/review-notes.md"],
+  "owner": "system",
+  "requiredInputs": ["goal"],
+  "operatingRules": [
+    "Start by separating trigger, filter, action, state, notification, and approval requirements.",
+    "Prefer dry-run artifacts and coordinator handoff records before enabling repeatable automation.",
+    "Call out missing connector scopes, credentials, and external-write approval boundaries explicitly.",
+    "Do not silently convert an underspecified automation request into an active workflow."
+  ],
+  "examples": [
+    "Convert an email triage request into a draft workflow with connector and approval assumptions.",
+    "Prepare a low-risk automation plan with dry-run evidence before enabling it."
+  ],
+  "failureModes": [
+    "The requested automation needs connector scopes that are not configured.",
+    "The workflow would create external side effects without a clear approval boundary.",
+    "The natural-language trigger is underspecified and needs operator clarification."
+  ],
+  "lifecycle": {
+    "defaultState": "installed",
+    "requiresReview": false,
+    "reviewStatus": "not-required",
+    "notes": ["Harness-native skill for workflow and automation design."]
+  },
+  "risk": {
+    "level": "medium",
+    "policyClasses": ["read-only", "write-to-workspace", "external-write-requires-approval"],
+    "externalSideEffects": true,
+    "requiresHumanReview": false
+  },
+  "smoke": {
+    "description": "Covered by workflow-builder and coordinator queue tests."
+  }
+}

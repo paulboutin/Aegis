@@ -1,0 +1,80 @@
+{
+  "schemaVersion": "report.assembly.v1",
+  "request": {
+    "requestId": "REPORTOPS-2026-0001",
+    "sourceSystem": "ReportOps",
+    "sourceType": "email",
+    "receivedAt": "2026-06-07T17:01:00.000Z",
+    "sourceArtifact": "orders/REPORTOPS-2026-0001/order.json",
+    "subject": {
+      "name": "ExampleCo",
+      "url": "https://app.exampleco.example",
+      "sourceUri": "https://github.com/exampleco/app"
+    },
+    "sourcePayload": {
+      "schemaVersion": "reportops.order.v1",
+      "orderId": "REPORTOPS-2026-0001",
+      "review": {
+        "plan": "signal-scan",
+        "reportProfile": "reportops-signal-scan-v1"
+      }
+    }
+  },
+  "profile": {
+    "id": "reportops-signal-scan-v1",
+    "label": "ReportOps Signal Scan",
+    "template": {
+      "renderer": "html-to-pdf",
+      "templateId": "reportops-report-v1",
+      "templateArtifact": "templates/reportops-report-v1.html",
+      "brand": {
+        "name": "ReportOps",
+        "logoArtifact": "brand/reportops-icon.png",
+        "primaryColor": "#007a72"
+      }
+    },
+    "scoreModel": "reportops-score-v1"
+  },
+  "sections": [
+    {
+      "id": "code-quality",
+      "title": "Code Quality Scan",
+      "required": true,
+      "slot": "body",
+      "producer": {
+        "mode": "existing-artifact",
+        "artifactPath": "fixtures/report-automation/section-code-quality.json"
+      },
+      "outputContract": {
+        "sectionJsonPath": "final/report-section.json",
+        "sectionMarkdownPath": "final/report-section.md"
+      }
+    },
+    {
+      "id": "ux-readiness",
+      "title": "UX Readiness",
+      "required": false,
+      "slot": "body",
+      "dependsOn": ["code-quality"],
+      "producer": {
+        "mode": "existing-artifact",
+        "artifactPath": "fixtures/report-automation/section-blocked-ux.json"
+      },
+      "outputContract": {
+        "sectionJsonPath": "final/report-section.json",
+        "sectionMarkdownPath": "final/report-section.md"
+      }
+    }
+  ],
+  "delivery": {
+    "mode": "artifact-only",
+    "to": ["jordan@example.com"],
+    "subject": "ReportOps Signal Scan report for ExampleCo"
+  },
+  "outputs": {
+    "reportDataPath": "report/report-data.json",
+    "htmlPath": "report/report.html",
+    "pdfPath": "final/report.pdf",
+    "summaryPath": "final/summary.md"
+  }
+}

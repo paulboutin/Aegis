@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "report.section.v1",
+  "sectionId": "ux-readiness",
+  "title": "UX Readiness",
+  "status": "blocked",
+  "result": "not_applicable",
+  "summary": "UX readiness could not be completed because no running product URL or screenshots were available in this fixture.",
+  "narrative": "The section is intentionally blocked to verify that optional sections can be represented without failing the report contract.",
+  "findings": [],
+  "evidence": [],
+  "scores": [
+    {
+      "dimension": "UX",
+      "score": 0,
+      "label": "Blocked",
+      "rationale": "No UX evidence was available."
+    }
+  ],
+  "checklist": [
+    {
+      "label": "Running product access available.",
+      "status": "fail",
+      "note": "Fixture did not provide a browser-accessible target."
+    }
+  ],
+  "metadata": {
+    "producer": "fixture",
+    "fixture": true,
+    "blockedReason": "missing-product-access"
+  }
+}
