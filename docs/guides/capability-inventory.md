@@ -22,8 +22,8 @@ The main gaps found in this pass were:
 - workflow docs did not name the current primitive and tool-family inventory;
 - dashboard docs under-described Command Center, Project Chat, Research Studio,
   memory, audio, model-routing, provider-health, and project-context surfaces;
-- branch protection and ADR docs existed but were not discoverable from the
-  public index or side navigation;
+- branch protection docs existed but were not discoverable from the public
+  index or side navigation;
 - customer-specific operations notes were removed from the docs tree
   because customer names, run-local artifacts, and local-path references do not
   belong in public or repository documentation.
@@ -131,12 +131,6 @@ automation guidance before being added back to the documentation site.
 - [Model-backed coordinator](../architecture/model-backed-coordinator.html)
 - [Operator contracts](../architecture/operator-contracts.html)
 - [Headless agent client](../architecture/headless-agent-client.html)
-- [ADR 0001: Local-first](../adr/0001-local-first.html)
-- [ADR 0002: TypeScript-first](../adr/0002-typescript-first.html)
-- [ADR 0003: CLI and API](../adr/0003-cli-and-api.html)
-- [ADR 0004: Local DB job engine](../adr/0004-local-db-job-engine.html)
-- [ADR 0005: Policy separation](../adr/0005-policy-separation.html)
-- [ADR 0006: Workspace write boundary](../adr/0006-workspace-write-boundary.html)
 
 ## Keeping This Page Current
 
