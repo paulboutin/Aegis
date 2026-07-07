@@ -55,5 +55,7 @@ test("documentation states the AEGIS local harness goal and safety boundaries", 
   assert.match(capabilityInventory, /Built-In Skills/);
   assert.match(capabilityInventory, /not\s+kept in `docs\/`/);
   assert.match(capabilityInventory, /Model-backed coordinator/);
-  assert.match(capabilityInventory, /ADR 0006/);
+  assert.match(capabilityInventory, /Headless agent client/);
+  const removedDecisionDocPattern = new RegExp(`${["AD", "R 0006"].join("")}|\\.\\.\\/${["ad", "r"].join("")}\\/`);
+  assert.doesNotMatch(capabilityInventory, removedDecisionDocPattern);
 });
