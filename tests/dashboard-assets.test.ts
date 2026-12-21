@@ -6,6 +6,7 @@ import vm from "node:vm";
 
 import { SHELL_AGENT_OVERLAYS_CSS } from "../src/api/shell-css-fragments/agent-overlays";
 import { SHELL_AGENT_WORKSTREAM_CSS } from "../src/api/shell-css-fragments/agent-workstream";
+import { SHELL_APPEARANCE_CSS } from "../src/api/shell-css-fragments/appearance";
 import { SHELL_ARTIFACT_PANEL_CSS } from "../src/api/shell-css-fragments/artifact-panel";
 import { SHELL_BASE_NAV_CSS } from "../src/api/shell-css-fragments/base-nav";
 import { SHELL_CHAT_RUNS_CSS } from "../src/api/shell-css-fragments/chat-runs";
@@ -19,6 +20,7 @@ import { SHELL_AGENT_OVERLAYS_JS } from "../src/api/shell-js-fragments/agent-ove
 import { SHELL_CHAT_RUNS_JS } from "../src/api/shell-js-fragments/chat-runs";
 import { SHELL_ACTIVITY_DASHBOARD_JS } from "../src/api/shell-js-fragments/dashboard/activity-dashboard";
 import { SHELL_AGENTS_SETTINGS_JS } from "../src/api/shell-js-fragments/dashboard/agents-settings";
+import { SHELL_APPEARANCE_SETTINGS_JS } from "../src/api/shell-js-fragments/dashboard/appearance-settings";
 import { SHELL_APPROVALS_SETTINGS_JS } from "../src/api/shell-js-fragments/dashboard/approvals-settings";
 import { SHELL_AUTOMATIONS_SETTINGS_JS } from "../src/api/shell-js-fragments/dashboard/automations-settings";
 import { SHELL_AUDIO_SETTINGS_JS } from "../src/api/shell-js-fragments/dashboard/audio-settings";
@@ -128,6 +130,7 @@ test("dashboard asset wrappers assemble all fragments in order", () => {
     [
       SHELL_CHAT_CORE_JS,
       SHELL_SETTINGS_CORE_JS,
+      SHELL_APPEARANCE_SETTINGS_JS,
       SHELL_MEMORY_SETTINGS_JS,
       SHELL_MODELS_SETTINGS_JS,
       SHELL_AGENTS_SETTINGS_JS,
@@ -200,7 +203,8 @@ test("dashboard asset wrappers assemble all fragments in order", () => {
       SHELL_AGENT_WORKSTREAM_CSS,
       SHELL_ARTIFACT_PANEL_CSS,
       SHELL_AGENT_OVERLAYS_CSS,
-      SHELL_COMPOSER_RESPONSIVE_CSS
+      SHELL_COMPOSER_RESPONSIVE_CSS,
+      SHELL_APPEARANCE_CSS
     ].join("") + "\n"
   );
 });
@@ -1359,8 +1363,10 @@ test("dashboard shells load local Font Awesome assets", () => {
   assert.match(SHELL_HTML, /\/assets\/vendor\/fontawesome\/css\/all\.min\.css/);
   assert.match(SHELL_CHAT_RENDERING_JS, /status === "started"[\s\S]*\? "fa-regular fa-clock"/);
   assert.doesNotMatch(SHELL_CHAT_RENDERING_JS, /status === "started"[\s\S]*\? "fa-solid fa-spinner"/);
-  assert.match(SHELL_HTML, /\/dashboard\/app\.js\?v=aegis-project-context-rail-v46/);
-  assert.match(SHELL_HTML, /\/dashboard\/styles\.css\?v=aegis-project-context-rail-v46/);
+  const scriptRevision = SHELL_HTML.match(/\/dashboard\/app\.js\?v=([a-z0-9-]+)"/)?.[1];
+  const styleRevision = SHELL_HTML.match(/\/dashboard\/styles\.css\?v=([a-z0-9-]+)"/)?.[1];
+  assert.ok(scriptRevision);
+  assert.equal(styleRevision, scriptRevision);
   assert.match(SHELL_USER_DASHBOARD_JS, /\/dashboard\/calendar\/events/);
   assert.match(SHELL_USER_DASHBOARD_JS, /function userDashboardCalendarWindow/);
   assert.match(SHELL_USER_DASHBOARD_JS, /function userDashboardCalendarStartDate/);
@@ -1439,7 +1445,8 @@ test("dashboard shells load local Font Awesome assets", () => {
   assert.match(SHELL_CSS, /\.shell\.nav-collapsed \.shell-nav\s*\{[^}]*gap: 14px;[^}]*padding: 14px;/s);
   assert.match(SHELL_RESEARCH_WORKSPACE_JS, /function normalizeResearchCitationSpacing/);
   assert.match(SHELL_RESEARCH_WORKSPACE_JS, /normalizeResearchCitationSpacing\(markdown\)/);
-  assert.match(SHELL_CSS, /\.brand-mark img/);
+  assert.match(SHELL_HTML, /class="brand-emblem"/);
+  assert.match(SHELL_CSS, /\.brand-emblem\s*\{[^}]*background: var\(--accent\);[^}]*mask: url\("\/assets\/aegis-mark\.svg"\)/s);
   assert.match(SHELL_CSS, /\.brand-copy h1\s*\{[^}]*color: var\(--accent\)/s);
   assert.match(SHELL_CSS, /\.brand-status-row\s*\{/);
   assert.match(SHELL_CSS, /\.nav-server-chip\s*\{/);
