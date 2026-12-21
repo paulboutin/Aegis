@@ -1455,12 +1455,16 @@ function openShellConfirmOverlay(options) {
     const confirmLabel = options && options.confirmLabel ? String(options.confirmLabel) : "Confirm";
     const cancelLabel = options && options.cancelLabel ? String(options.cancelLabel) : "Cancel";
     const danger = Boolean(options && options.danger);
-    overlay.innerHTML = "<section class='shell-dialog-card' role='dialog' aria-modal='true' aria-label='" + escapeAttr(title) + "'>" +
-      "<header><div><p>Confirmation</p><h3>" + escapeHtml(title) + "</h3></div><button class='panel-icon' type='button' data-shell-dialog-cancel aria-label='Close'>&times;</button></header>" +
+    const settingsStyle = Boolean(options && options.settingsStyle);
+    overlay.innerHTML = "<section class='shell-dialog-card" + (settingsStyle ? " settings-text-dialog" : "") +
+      "' role='dialog' aria-modal='true' aria-label='" + escapeAttr(title) + "'>" +
+      "<header><div>" + (settingsStyle ? "" : "<p>Confirmation</p>") + "<h3>" + escapeHtml(title) + "</h3></div><button class='panel-icon' type='button' data-shell-dialog-cancel aria-label='Close'>&times;</button></header>" +
       (message ? "<p class='shell-dialog-message'>" + escapeHtml(message) + "</p>" : "") +
-      "<footer><button type='button' data-shell-dialog-cancel>" + escapeHtml(cancelLabel) + "</button><button type='button' class='primary-button" + (danger ? " danger" : "") + "' data-shell-dialog-confirm>" + escapeHtml(confirmLabel) + "</button></footer>" +
+      "<footer><button type='button'" + (settingsStyle ? " class='settings-secondary-button'" : "") + " data-shell-dialog-cancel>" +
+      escapeHtml(cancelLabel) + "</button><button type='button' class='" + (settingsStyle ? "settings-save-button" : "primary-button") +
+      (danger ? " danger" : "") + "' data-shell-dialog-confirm>" + escapeHtml(confirmLabel) + "</button></footer>" +
     "</section>";
-    openShellDialogOverlay(overlay, resolve, false);
+    openShellDialogOverlay(overlay, resolve, options?.confirmValue === true);
   });
 }
 
@@ -1476,14 +1480,18 @@ function openShellTextOverlay(options) {
     const cancelLabel = options && options.cancelLabel ? String(options.cancelLabel) : "Cancel";
     const required = options && options.required !== false;
     const multiline = Boolean(options && options.multiline);
+    const settingsStyle = Boolean(options && options.settingsStyle);
     const control = multiline
       ? "<textarea name='value' rows='4' placeholder='" + escapeAttr(placeholder) + "'" + (required ? " required" : "") + ">" + escapeHtml(defaultValue) + "</textarea>"
       : "<input name='value' value='" + escapeAttr(defaultValue) + "' placeholder='" + escapeAttr(placeholder) + "'" + (required ? " required" : "") + ">";
-    overlay.innerHTML = "<form class='shell-dialog-card' role='dialog' aria-modal='true' aria-label='" + escapeAttr(title) + "' data-shell-dialog-text-form>" +
-      "<header><div><p>Input required</p><h3>" + escapeHtml(title) + "</h3></div><button class='panel-icon' type='button' data-shell-dialog-cancel aria-label='Close'>&times;</button></header>" +
+    overlay.innerHTML = "<form class='shell-dialog-card" + (settingsStyle ? " settings-text-dialog" : "") +
+      "' role='dialog' aria-modal='true' aria-label='" + escapeAttr(title) + "' data-shell-dialog-text-form>" +
+      "<header><div>" + (settingsStyle ? "" : "<p>Input required</p>") + "<h3>" + escapeHtml(title) + "</h3></div><button class='panel-icon' type='button' data-shell-dialog-cancel aria-label='Close'>&times;</button></header>" +
       (message ? "<p class='shell-dialog-message'>" + escapeHtml(message) + "</p>" : "") +
       "<label class='shell-dialog-field'><span>" + escapeHtml(label) + "</span>" + control + "</label>" +
-      "<footer><button type='button' data-shell-dialog-cancel>" + escapeHtml(cancelLabel) + "</button><button type='submit' class='primary-button'>" + escapeHtml(confirmLabel) + "</button></footer>" +
+      "<footer><button type='button'" + (settingsStyle ? " class='settings-secondary-button'" : "") + " data-shell-dialog-cancel>" +
+      escapeHtml(cancelLabel) + "</button><button type='submit' class='" + (settingsStyle ? "settings-save-button" : "primary-button") +
+      "'>" + escapeHtml(confirmLabel) + "</button></footer>" +
     "</form>";
     openShellDialogOverlay(overlay, function(value) {
       resolve(value);

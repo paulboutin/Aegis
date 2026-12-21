@@ -69,8 +69,8 @@ export const SHELL_USER_DASHBOARD_CSS = `
 
 .user-dashboard-tab.active {
   color: var(--accent);
-  border-color: rgba(61, 220, 151, 0.36);
-  background: rgba(61, 220, 151, 0.08);
+  border-color: rgba(var(--accent-rgb), 0.36);
+  background: rgba(var(--accent-rgb), 0.08);
 }
 
 .user-dashboard-tab span {
@@ -102,7 +102,7 @@ export const SHELL_USER_DASHBOARD_CSS = `
   gap: 16px;
   padding: 18px 22px;
   border-bottom: 1px solid var(--line);
-  background: rgba(15, 18, 23, 0.72);
+  background: color-mix(in srgb, var(--nav) 72%, transparent);
 }
 
 .user-dashboard-title-group {
@@ -124,10 +124,10 @@ export const SHELL_USER_DASHBOARD_CSS = `
   height: 28px;
   display: grid;
   place-items: center;
-  border: 1px solid rgba(61, 220, 151, 0.28);
+  border: 1px solid rgba(var(--accent-rgb), 0.28);
   border-radius: var(--radius);
   color: var(--accent);
-  background: rgba(61, 220, 151, 0.08);
+  background: rgba(var(--accent-rgb), 0.08);
 }
 
 .user-dashboard-title-group input {
@@ -196,7 +196,7 @@ export const SHELL_USER_DASHBOARD_CSS = `
   grid-template-rows: auto minmax(0, 1fr);
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  background: var(--panel);
+  background: var(--appearance-panel-fill);
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
   overflow: hidden;
 }
@@ -277,10 +277,10 @@ export const SHELL_USER_DASHBOARD_CSS = `
   height: 28px;
   display: grid;
   place-items: center;
-  border: 1px solid rgba(61, 220, 151, 0.28);
+  border: 1px solid rgba(var(--accent-rgb), 0.28);
   border-radius: var(--radius);
   color: var(--accent);
-  background: rgba(61, 220, 151, 0.08);
+  background: rgba(var(--accent-rgb), 0.08);
   font-size: 0.8rem;
 }
 
@@ -508,10 +508,10 @@ export const SHELL_USER_DASHBOARD_CSS = `
   height: 34px;
   display: grid;
   place-items: center;
-  border: 1px solid rgba(61, 220, 151, 0.28);
+  border: 1px solid rgba(var(--accent-rgb), 0.28);
   border-radius: var(--radius);
   color: var(--accent);
-  background: rgba(61, 220, 151, 0.08);
+  background: rgba(var(--accent-rgb), 0.08);
 }
 
 .user-dashboard-stat-grid b {
@@ -648,10 +648,10 @@ export const SHELL_USER_DASHBOARD_CSS = `
   height: 42px;
   display: grid;
   place-items: center;
-  border: 1px solid rgba(61, 220, 151, 0.28);
+  border: 1px solid rgba(var(--accent-rgb), 0.28);
   border-radius: var(--radius);
   color: var(--accent);
-  background: rgba(61, 220, 151, 0.08);
+  background: rgba(var(--accent-rgb), 0.08);
 }
 
 .user-dashboard-feature-shell p {
@@ -3367,10 +3367,10 @@ button.planner-calendar-action-slot:disabled,
   align-items: center;
   gap: 6px;
   padding: 4px 7px;
-  border: 1px solid rgba(61, 220, 151, 0.24);
+  border: 1px solid rgba(var(--accent-rgb), 0.24);
   border-radius: 999px;
   color: var(--accent);
-  background: rgba(61, 220, 151, 0.07);
+  background: rgba(var(--accent-rgb), 0.07);
   font-size: 0.68rem;
   font-weight: 750;
   cursor: pointer;
@@ -3485,7 +3485,7 @@ button.planner-calendar-action-slot:disabled,
 
 .planner-chat-composer .mic-button.recording {
   color: var(--accent);
-  background: rgba(61, 220, 151, 0.12);
+  background: rgba(var(--accent-rgb), 0.12);
 }
 
 .planner-chat-composer .send-button {

@@ -518,7 +518,7 @@ export const SHELL_WORKFLOW_CSS = `
   padding: 16px;
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  background: var(--panel);
+  background: var(--appearance-panel-fill);
 }
 
 .workflow-library-hero h4,
@@ -615,7 +615,7 @@ export const SHELL_WORKFLOW_CSS = `
   border: 1px solid var(--line);
   border-radius: var(--radius);
   color: var(--ink);
-  background: var(--panel);
+  background: var(--appearance-panel-fill);
   text-align: left;
   cursor: pointer;
 }
@@ -624,19 +624,19 @@ export const SHELL_WORKFLOW_CSS = `
 .workflow-library-card > button[data-workflow-open-id]:hover,
 .workflow-library-card > button[data-workflow-apply-built-in-template]:hover {
   border-color: var(--line-strong);
-  background: var(--panel-2);
+  background: var(--appearance-raised-panel-fill);
 }
 
 .workflow-library-card.active > .workflow-library-open,
 .workflow-library-card.active > button[data-workflow-open-id] {
   border-color: var(--line);
-  background: var(--panel);
+  background: var(--appearance-panel-fill);
 }
 
 .workflow-library-card.active > .workflow-library-open:hover,
 .workflow-library-card.active > button[data-workflow-open-id]:hover {
   border-color: var(--line-strong);
-  background: var(--panel-2);
+  background: var(--appearance-raised-panel-fill);
 }
 
 .workflow-library-card > .workflow-library-open,
@@ -1141,7 +1141,7 @@ export const SHELL_WORKFLOW_CSS = `
   border: 1px solid var(--line);
   border-radius: var(--radius);
   color: var(--ink);
-  background: rgba(20, 24, 32, 0.98);
+  background: var(--appearance-panel-fill);
   box-shadow: 0 14px 32px rgba(0, 0, 0, 0.22);
 }
 
@@ -1572,17 +1572,17 @@ export const SHELL_WORKFLOW_CSS = `
 
 .workflow-node.note-tone-info {
   border-color: rgba(125, 211, 252, 0.44);
-  background: rgba(18, 35, 44, 0.96);
+  background: color-mix(in srgb, #12232c var(--appearance-panel-opacity), transparent);
 }
 
 .workflow-node.note-tone-warning {
   border-color: rgba(251, 191, 36, 0.48);
-  background: rgba(37, 33, 20, 0.96);
+  background: color-mix(in srgb, #252114 var(--appearance-panel-opacity), transparent);
 }
 
 .workflow-node.note-tone-success {
   border-color: rgba(74, 222, 128, 0.42);
-  background: rgba(18, 42, 30, 0.96);
+  background: color-mix(in srgb, #122a1e var(--appearance-panel-opacity), transparent);
 }
 
 .workflow-node.note-tone-info header span,
@@ -5280,7 +5280,7 @@ button.workflow-node-status-icon:hover {
   padding: 10px 12px;
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  background: var(--panel);
+  background: var(--appearance-panel-fill);
 }
 
 .workflow-composer textarea {

@@ -6,13 +6,25 @@ title: Settings walkthrough
 
 Use Settings when you want to change how Aegis routes work, stores context, reviews risk, connects accounts, or runs operator-facing tools. Open the dashboard, select the Settings gear, then choose a card.
 
-Settings are grouped into three areas:
+Settings are grouped into four areas.
 
+- Personalization includes Appearance.
 - Intelligence: Models, Agents, Memory, Planner, and Capabilities.
 - Quality & Safety: QA Standards, Approvals, Secrets, and Connectors.
 - Operations: Audio.
 
 ![Aegis Settings overview with Intelligence, Quality and Safety, and Operations cards](../assets/how-to/settings-overview.png)
+
+## Appearance
+
+Choose a built-in theme or select **Add theme** to start a custom one. A theme controls the app’s colors, wallpaper, panel transparency, and logo accent. The active theme and any custom themes are saved in this browser.
+
+![Appearance settings with the Aegis, Fjord, and Ember presets and the Set theme and edit actions](../assets/how-to/settings-appearance.jpg)
+
+1. Click a theme card to preview it in Appearance. Leaving Appearance restores the global theme.
+2. Use **Set theme** on the card to make that theme global.
+3. Use the pencil icon to edit colors, panel transparency, and wallpaper, then save changes to that theme or save them as a new theme.
+4. Use **Reset to default** in the editor to restore a modified built-in theme. Use the trash icon to delete a custom theme.
 
 ## Models
 
