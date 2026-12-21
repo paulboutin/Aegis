@@ -56,6 +56,8 @@ Aegis is built around:
 
 Dashboards are editable workspaces made from components you can move, resize, configure, refresh, filter, and arrange into the layout you want. Planner components bring meetings, time off, tasks, scheduling controls, conflicts, and grounded schedule chat into the same local interface.
 
+Open **Settings → Personalization → Appearance** to preview themes and customize Aegis’s colors, wallpaper, and panel transparency. [Appearance settings](docs/how-to/settings-walkthrough.md#appearance)
+
 <img src="docs/assets/readme/custom-dashboard.png" alt="Aegis custom dashboard with calendar, Planner conflicts, tasks, and schedule chat components" width="100%">
 
 ## Workflow Designer

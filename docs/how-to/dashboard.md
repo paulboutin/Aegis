@@ -13,6 +13,10 @@ The dashboard is the main operator workspace for runs, workflows, approvals, not
 3. Review the default dashboard.
 4. Check run activity, notifications, workflows, and planning components.
 
+## Personalization
+
+Open **Settings → Personalization → Appearance** to preview a built-in theme or create your own. Choose **Set theme** when you want the previewed theme to apply across Aegis. [Appearance walkthrough](settings-walkthrough.html#appearance)
+
 ## Add A Component
 
 1. Open dashboard edit controls.
