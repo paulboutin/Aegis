@@ -5,6 +5,7 @@ import { SHELL_AGENT_WORKSTREAM_CSS } from "./shell-css-fragments/agent-workstre
 import { SHELL_ARTIFACT_PANEL_CSS } from "./shell-css-fragments/artifact-panel";
 import { SHELL_AGENT_OVERLAYS_CSS } from "./shell-css-fragments/agent-overlays";
 import { SHELL_COMPOSER_RESPONSIVE_CSS } from "./shell-css-fragments/composer-responsive";
+import { SHELL_APPEARANCE_CSS } from "./shell-css-fragments/appearance";
 
 export const SHELL_CSS = [
   SHELL_BASE_NAV_CSS,
@@ -13,5 +14,6 @@ export const SHELL_CSS = [
   SHELL_AGENT_WORKSTREAM_CSS,
   SHELL_ARTIFACT_PANEL_CSS,
   SHELL_AGENT_OVERLAYS_CSS,
-  SHELL_COMPOSER_RESPONSIVE_CSS
+  SHELL_COMPOSER_RESPONSIVE_CSS,
+  SHELL_APPEARANCE_CSS
 ].join("") + "\n";

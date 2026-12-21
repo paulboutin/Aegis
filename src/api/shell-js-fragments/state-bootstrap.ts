@@ -263,6 +263,7 @@ const shellState = {
 };
 
 document.addEventListener("DOMContentLoaded", function() {
+  initializeAppearance();
   wireShell();
   void bootShell();
 });
@@ -1329,6 +1330,9 @@ function isTerminalRunStatus(status) {
 
 function switchShellView(view, options) {
   const nextView = view === "chat" || view === "dashboard" || view === "activity" || view === "notifications" || view === "settings" || view === "workflows" || view === "automations" ? view : "dashboard";
+  if (nextView !== "settings" && shellState.view === "settings" && shellState.settings.activeCardId === "appearance") {
+    endAppearancePreview();
+  }
   shellState.view = nextView;
   if (!options || options.persist !== false) {
     localStorage.setItem("agentHarnessShellView", nextView);

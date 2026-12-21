@@ -12,7 +12,7 @@ export const SHELL_HTML = `<!doctype html>
     <link rel="manifest" href="/assets/site.webmanifest">
     <meta name="theme-color" content="#090a0c">
     <link rel="stylesheet" href="/assets/vendor/fontawesome/css/all.min.css">
-    <link rel="stylesheet" href="/dashboard/styles.css?v=aegis-project-context-rail-v46">
+    <link rel="stylesheet" href="/dashboard/styles.css?v=aegis-appearance-v62">
     <style>
       .agent-chat-messages {
         min-height: 180px;
@@ -59,7 +59,7 @@ export const SHELL_HTML = `<!doctype html>
         padding: 12px 14px;
         border: 1px solid var(--line);
         border-radius: var(--radius);
-        background: var(--panel-2);
+        background: var(--appearance-raised-panel-fill);
         color: var(--ink);
       }
 
@@ -72,7 +72,7 @@ export const SHELL_HTML = `<!doctype html>
     <div class="shell">
       <aside class="shell-nav">
         <div class="brand">
-          <div class="brand-mark"><img src="/assets/aegis-mark.svg" alt="" aria-hidden="true"></div>
+          <div class="brand-mark" aria-hidden="true"><span class="brand-emblem"></span></div>
           <div class="brand-copy">
             <h1>AEGIS</h1>
           </div>
@@ -213,7 +213,7 @@ export const SHELL_HTML = `<!doctype html>
         <div id="artifact-panel-content" class="artifact-panel-content"></div>
       </aside>
     </div>
-    <script src="/dashboard/app.js?v=aegis-project-context-rail-v46" defer></script>
+    <script src="/dashboard/app.js?v=aegis-appearance-v62" defer></script>
   </body>
 </html>
 `;
