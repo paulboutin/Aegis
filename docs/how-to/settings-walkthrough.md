@@ -15,9 +15,11 @@ Settings are grouped into four areas.
 
 ![Aegis Settings overview with Intelligence, Quality and Safety, and Operations cards](../assets/how-to/settings-overview.png)
 
-## Appearance
+## Personalization
 
-Choose a built-in theme or select **Add theme** to start a custom one. A theme controls the app’s colors, wallpaper, panel transparency, and logo accent. The active theme and any custom themes are saved in this browser.
+### Appearance
+
+In Settings, select **Appearance** under **Personalization**. Choose a built-in theme or select **Add theme** to start a custom one. A theme controls the app’s colors, wallpaper, panel transparency, and logo accent. Aegis saves the active theme and custom themes in the current browser.
 
 ![Appearance settings with the Aegis, Fjord, and Ember presets and the Set theme and edit actions](../assets/how-to/settings-appearance.jpg)
 
