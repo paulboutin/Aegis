@@ -11,7 +11,7 @@ export const SHELL_COMPOSER_RESPONSIVE_CSS = `
   padding: 12px;
   border: 1px solid var(--line);
   border-radius: 12px;
-  background: rgba(20, 24, 32, 0.96);
+  background: var(--appearance-panel-fill);
   box-shadow: 0 18px 48px rgba(0, 0, 0, 0.24);
 }
 

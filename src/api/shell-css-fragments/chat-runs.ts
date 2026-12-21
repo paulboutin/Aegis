@@ -21,7 +21,7 @@ export const SHELL_CHAT_RUNS_CSS = `
   gap: 10px;
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  background: var(--panel);
+  background: var(--appearance-panel-fill);
   padding: 12px;
 }
 
@@ -837,7 +837,7 @@ export const SHELL_CHAT_RUNS_CSS = `
   padding: 18px;
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  background: var(--panel);
+  background: var(--appearance-panel-fill);
 }
 
 .research-summary-card {
@@ -1368,7 +1368,7 @@ export const SHELL_CHAT_RUNS_CSS = `
   padding: 12px 14px;
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  background: var(--panel-2);
+  background: var(--appearance-raised-panel-fill);
 }
 
 .user-message-actions {

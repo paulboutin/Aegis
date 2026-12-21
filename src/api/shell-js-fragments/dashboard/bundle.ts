@@ -1,5 +1,6 @@
 import { SHELL_CHAT_CORE_JS } from "./chat-core";
 import { SHELL_SETTINGS_CORE_JS } from "./settings-core";
+import { SHELL_APPEARANCE_SETTINGS_JS } from "./appearance-settings";
 import { SHELL_MEMORY_SETTINGS_JS } from "./memory-settings";
 import { SHELL_MODELS_SETTINGS_JS } from "./models-settings";
 import { SHELL_AGENTS_SETTINGS_JS } from "./agents-settings";
@@ -46,6 +47,7 @@ import { SHELL_CHAT_RENDERING_JS } from "./chat-rendering";
 export const SHELL_DASHBOARD_JS = [
   SHELL_CHAT_CORE_JS,
   SHELL_SETTINGS_CORE_JS,
+  SHELL_APPEARANCE_SETTINGS_JS,
   SHELL_MEMORY_SETTINGS_JS,
   SHELL_MODELS_SETTINGS_JS,
   SHELL_AGENTS_SETTINGS_JS,

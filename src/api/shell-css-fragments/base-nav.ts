@@ -98,16 +98,16 @@ button {
   display: grid;
   place-items: center;
   border-radius: var(--radius);
-  background: rgba(61, 220, 151, 0.08);
-  border: 1px solid rgba(61, 220, 151, 0.26);
+  background: rgba(var(--accent-rgb), 0.08);
+  border: 1px solid rgba(var(--accent-rgb), 0.26);
   overflow: hidden;
 }
 
-.brand-mark img {
+.brand-emblem {
   width: 28px;
   height: 28px;
-  display: block;
-  object-fit: contain;
+  background: var(--accent);
+  mask: url("/assets/aegis-mark.svg") center / contain no-repeat;
 }
 
 h1,
@@ -218,9 +218,9 @@ strong {
 }
 
 .shell.nav-collapsed .nav-server-chip.online {
-  border-color: rgba(61, 220, 151, 0.36);
+  border-color: rgba(var(--accent-rgb), 0.36);
   color: var(--accent);
-  background: rgba(61, 220, 151, 0.08);
+  background: rgba(var(--accent-rgb), 0.08);
 }
 
 .shell.nav-collapsed .nav-server-chip.offline {
@@ -567,7 +567,7 @@ strong {
 
 .session-kind-icon.run-dot.completed {
   background: var(--accent);
-  box-shadow: 0 0 0 3px rgba(61, 220, 151, 0.1);
+  box-shadow: 0 0 0 3px rgba(var(--accent-rgb), 0.1);
 }
 
 .session-kind-icon.run-dot.failed,
@@ -916,7 +916,7 @@ strong {
 }
 
 .notification-summary-pill.ready {
-  border-color: rgba(61, 220, 151, 0.28);
+  border-color: rgba(var(--accent-rgb), 0.28);
   color: var(--accent);
 }
 
@@ -961,7 +961,7 @@ strong {
   border: 1px solid var(--line);
   border-radius: var(--radius);
   color: var(--accent);
-  background: rgba(61, 220, 151, 0.08);
+  background: rgba(var(--accent-rgb), 0.08);
 }
 
 .notification-group-icon {
@@ -983,7 +983,7 @@ strong {
   padding: 14px;
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  background: var(--panel);
+  background: var(--appearance-panel-fill);
 }
 
 .notification-item:hover,
@@ -992,12 +992,12 @@ strong {
 }
 
 .notification-item.unread {
-  background: linear-gradient(90deg, rgba(61, 220, 151, 0.055), transparent 42%), var(--panel);
+  background: linear-gradient(90deg, rgba(61, 220, 151, 0.055), transparent 42%), var(--appearance-panel-fill);
   border-color: rgba(61, 220, 151, 0.22);
 }
 
 .notification-item.read {
-  background: rgba(17, 22, 31, 0.74);
+  background: color-mix(in srgb, #11161f var(--appearance-panel-opacity), transparent);
 }
 
 .notification-item.read .notification-item-icon,
@@ -1014,7 +1014,7 @@ strong {
 }
 
 .notification-item.unread.danger {
-  background: linear-gradient(90deg, rgba(255, 107, 107, 0.095), transparent 42%), var(--panel);
+  background: linear-gradient(90deg, rgba(255, 107, 107, 0.095), transparent 42%), var(--appearance-panel-fill);
   border-color: rgba(255, 107, 107, 0.62);
 }
 
@@ -1360,8 +1360,8 @@ button.notification-item-main {
 
 .notification-item.unread.ready .notification-item-icon {
   color: var(--accent);
-  background: rgba(61, 220, 151, 0.08);
-  border-color: rgba(61, 220, 151, 0.24);
+  background: rgba(var(--accent-rgb), 0.08);
+  border-color: rgba(var(--accent-rgb), 0.24);
 }
 
 .notification-icon-button.expanded i {
@@ -1517,7 +1517,7 @@ button.notification-item-main {
   border: 1px solid var(--line);
   border-radius: var(--radius);
   color: var(--ink);
-  background: var(--panel);
+  background: var(--appearance-panel-fill);
   text-align: left;
   cursor: pointer;
 }
@@ -1525,7 +1525,7 @@ button.notification-item-main {
 .settings-category-card:hover,
 .settings-category-card:focus-visible {
   border-color: var(--line-strong);
-  background: var(--panel-2);
+  background: var(--appearance-raised-panel-fill);
   outline: none;
 }
 
@@ -1536,8 +1536,8 @@ button.notification-item-main {
   place-items: center;
   border-radius: var(--radius);
   color: var(--accent);
-  background: rgba(61, 220, 151, 0.08);
-  border: 1px solid rgba(61, 220, 151, 0.28);
+  background: rgba(var(--accent-rgb), 0.08);
+  border: 1px solid rgba(var(--accent-rgb), 0.28);
   font-size: 1rem;
 }
 
@@ -1585,7 +1585,7 @@ button.notification-item-main {
   padding: 18px;
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  background: var(--panel);
+  background: var(--appearance-panel-fill);
 }
 
 .settings-loading-panel h4 {
@@ -1702,7 +1702,7 @@ button.notification-item-main {
   padding: 16px;
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  background: var(--panel);
+  background: var(--appearance-panel-fill);
 }
 
 .settings-toggle-row {
@@ -1744,7 +1744,7 @@ button.notification-item-main {
 .settings-help-link:hover,
 .settings-help-link:focus-visible {
   color: var(--accent);
-  background: rgba(61, 220, 151, 0.1);
+  background: rgba(var(--accent-rgb), 0.1);
   outline: none;
 }
 
@@ -1828,7 +1828,7 @@ button.notification-item-main {
   padding: 16px;
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  background: var(--panel);
+  background: var(--appearance-panel-fill);
 }
 
 .qa-settings-intro h4,
@@ -1859,7 +1859,7 @@ button.notification-item-main {
   padding: 16px;
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  background: var(--panel);
+  background: var(--appearance-panel-fill);
 }
 
 .approval-process-builder > header,
@@ -2008,7 +2008,7 @@ button.notification-item-main {
   padding: 16px;
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  background: var(--panel);
+  background: var(--appearance-panel-fill);
 }
 
 .secret-editor-panel > header,
@@ -2208,10 +2208,10 @@ button.notification-item-main {
   height: 38px;
   display: grid;
   place-items: center;
-  border: 1px solid rgba(61, 220, 151, 0.28);
+  border: 1px solid rgba(var(--accent-rgb), 0.28);
   border-radius: var(--radius);
   color: var(--accent);
-  background: rgba(61, 220, 151, 0.08);
+  background: rgba(var(--accent-rgb), 0.08);
 }
 
 .secret-record-meta span {
@@ -2257,7 +2257,7 @@ button.notification-item-main {
   padding: 16px;
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  background: var(--panel);
+  background: var(--appearance-panel-fill);
 }
 
 .automation-template-gallery > header,
@@ -2403,10 +2403,10 @@ button.notification-item-main {
 .automation-record-icon {
   display: grid;
   place-items: center;
-  border: 1px solid rgba(61, 220, 151, 0.28);
+  border: 1px solid rgba(var(--accent-rgb), 0.28);
   border-radius: var(--radius);
   color: var(--accent);
-  background: rgba(61, 220, 151, 0.08);
+  background: rgba(var(--accent-rgb), 0.08);
 }
 
 .automation-template-icon {
@@ -2570,7 +2570,7 @@ button.notification-item-main {
 }
 
 .automation-record-meta span.ready {
-  border-color: rgba(61, 220, 151, 0.28);
+  border-color: rgba(var(--accent-rgb), 0.28);
   color: var(--accent);
 }
 
@@ -2624,7 +2624,7 @@ button.notification-item-main {
   padding: 16px;
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  background: var(--panel);
+  background: var(--appearance-panel-fill);
 }
 
 .audio-control-panel > header,
@@ -2711,10 +2711,10 @@ button.notification-item-main {
   height: 34px;
   display: grid;
   place-items: center;
-  border: 1px solid rgba(61, 220, 151, 0.28);
+  border: 1px solid rgba(var(--accent-rgb), 0.28);
   border-radius: var(--radius);
   color: var(--accent);
-  background: rgba(61, 220, 151, 0.08);
+  background: rgba(var(--accent-rgb), 0.08);
 }
 
 .audio-provider-card img {
@@ -2953,7 +2953,7 @@ button.notification-item-main {
   padding: 16px;
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  background: var(--panel);
+  background: var(--appearance-panel-fill);
 }
 
 .memory-record-management > header,
@@ -3156,7 +3156,7 @@ button.notification-item-main {
   border: 1px solid var(--line);
   border-radius: 7px;
   color: var(--accent);
-  background: rgba(61, 220, 151, 0.08);
+  background: rgba(var(--accent-rgb), 0.08);
 }
 
 .planner-source-row.needs-reconnect .planner-source-row-icon {
@@ -3211,7 +3211,7 @@ button.notification-item-main {
   padding: 14px;
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  background: var(--panel);
+  background: var(--appearance-panel-fill);
 }
 
 .models-settings-card header {
@@ -3255,10 +3255,10 @@ button.notification-item-main {
   height: 42px;
   display: grid;
   place-items: center;
-  border: 1px solid rgba(61, 220, 151, 0.28);
+  border: 1px solid rgba(var(--accent-rgb), 0.28);
   border-radius: var(--radius);
   color: var(--accent);
-  background: rgba(61, 220, 151, 0.08);
+  background: rgba(var(--accent-rgb), 0.08);
 }
 
 .models-provider-row div {
@@ -3292,7 +3292,7 @@ button.notification-item-main {
 
 .models-provider-status.ready {
   color: var(--accent);
-  background: rgba(61, 220, 151, 0.1);
+  background: rgba(var(--accent-rgb), 0.1);
 }
 
 .models-registration-form {
@@ -3345,7 +3345,7 @@ button.notification-item-main {
   min-height: 0;
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  background: var(--panel);
+  background: var(--appearance-panel-fill);
 }
 
 .agent-settings-list-panel {
@@ -3541,10 +3541,10 @@ button.notification-item-main {
   height: 42px;
   display: grid;
   place-items: center;
-  border: 1px solid rgba(61, 220, 151, 0.28);
+  border: 1px solid rgba(var(--accent-rgb), 0.28);
   border-radius: var(--radius);
   color: var(--accent);
-  background: rgba(61, 220, 151, 0.08);
+  background: rgba(var(--accent-rgb), 0.08);
 }
 
 .agent-settings-avatar.large {
@@ -3590,7 +3590,7 @@ button.notification-item-main {
 
 .agent-settings-source.user {
   color: var(--accent);
-  background: rgba(61, 220, 151, 0.09);
+  background: rgba(var(--accent-rgb), 0.09);
 }
 
 .agent-settings-editor-panel {
@@ -3904,7 +3904,7 @@ button.notification-item-main {
   place-items: center;
   border-radius: var(--radius);
   color: var(--accent);
-  background: rgba(61, 220, 151, 0.08);
+  background: rgba(var(--accent-rgb), 0.08);
 }
 
 .agent-operations-lists {
@@ -4049,7 +4049,7 @@ button.notification-item-main {
   min-height: 0;
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  background: var(--panel);
+  background: var(--appearance-panel-fill);
 }
 
 .capability-settings-list {
@@ -4219,10 +4219,10 @@ button.notification-item-main {
   height: 42px;
   display: grid;
   place-items: center;
-  border: 1px solid rgba(61, 220, 151, 0.28);
+  border: 1px solid rgba(var(--accent-rgb), 0.28);
   border-radius: var(--radius);
   color: var(--accent);
-  background: rgba(61, 220, 151, 0.08);
+  background: rgba(var(--accent-rgb), 0.08);
 }
 
 .capability-settings-icon.large {
@@ -4668,7 +4668,7 @@ button.notification-item-main {
   border: 1px solid var(--line);
   border-radius: var(--radius);
   color: var(--ink);
-  background: var(--panel);
+  background: var(--appearance-panel-fill);
   text-align: left;
   cursor: pointer;
 }
@@ -4895,9 +4895,9 @@ button.notification-item-main {
 }
 
 .connector-status-pill.is-ready {
-  border-color: rgba(61, 220, 151, 0.45);
+  border-color: rgba(var(--accent-rgb), 0.45);
   color: var(--accent);
-  background: rgba(61, 220, 151, 0.08);
+  background: rgba(var(--accent-rgb), 0.08);
 }
 
 .connector-status-pill.is-needed {
@@ -5062,9 +5062,9 @@ button.notification-item-main {
 
 .connector-copy-row button:hover,
 .connector-copy-row button.copied {
-  border-color: rgba(61, 220, 151, 0.5);
+  border-color: rgba(var(--accent-rgb), 0.5);
   color: var(--accent);
-  background: rgba(61, 220, 151, 0.08);
+  background: rgba(var(--accent-rgb), 0.08);
 }
 
 .connector-scope-checklist div {
@@ -5431,16 +5431,16 @@ button.notification-item-main {
   height: 32px;
   min-height: 32px;
   padding: 0;
-  border: 1px solid rgba(61, 220, 151, 0.34);
+  border: 1px solid rgba(var(--accent-rgb), 0.34);
   border-radius: 999px;
   color: var(--accent);
-  background: rgba(61, 220, 151, 0.08);
+  background: rgba(var(--accent-rgb), 0.08);
   cursor: pointer;
 }
 
 .connector-account-add-button:hover:not(:disabled) {
   border-color: var(--accent);
-  background: rgba(61, 220, 151, 0.14);
+  background: rgba(var(--accent-rgb), 0.14);
 }
 
 .connector-account-add-button:disabled {
@@ -5597,7 +5597,7 @@ button.notification-item-main {
   padding: 16px;
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  background: var(--panel);
+  background: var(--appearance-panel-fill);
 }
 
 .connector-guide-panel header {
@@ -5665,7 +5665,7 @@ button.notification-item-main {
 
 .connector-guide-panel nav a:hover,
 .connector-guide-links a:hover {
-  border-color: rgba(61, 220, 151, 0.45);
+  border-color: rgba(var(--accent-rgb), 0.45);
   color: var(--accent);
 }
 

@@ -37,6 +37,9 @@ function settingsInteractiveSurfaceOpen() {
 }
 
 function settingsDetailAutoRefreshBlocked() {
+  if (shellState.settings.activeCardId === "appearance" && document.querySelector(".appearance-settings")) {
+    return true;
+  }
   if (shellState.settings && shellState.settings.activeCardId === "agents" && document.querySelector(".agent-settings-screen")) {
     return true;
   }
@@ -62,6 +65,16 @@ function settingsCategorySections() {
     ? shellState.settingsCatalogs.capabilities.length
     : "";
   return [
+    {
+      title: "Personalization",
+      categories: [{
+        id: "appearance",
+        icon: "fa-solid fa-palette",
+        title: "Appearance",
+        description: "Choose a theme, customize the colors and wallpaper.",
+        meta: "This browser"
+      }]
+    },
     {
       title: "Intelligence",
       description: "Model routing, agent roles, memory, skills, and workflow behavior.",
@@ -157,7 +170,7 @@ function settingsCategorySectionHtml(section) {
   return "<section class='settings-category-section'>" +
     "<header class='settings-category-section-head'>" +
       "<h3>" + escapeHtml(section.title) + "</h3>" +
-      "<p>" + escapeHtml(section.description) + "</p>" +
+      (section.description ? "<p>" + escapeHtml(section.description) + "</p>" : "") +
     "</header>" +
     "<div class='settings-category-cards'>" + section.categories.map(settingsCategoryCardHtml).join("") + "</div>" +
   "</section>";
@@ -189,6 +202,10 @@ function findSettingsCategory(cardId) {
 }
 
 function handleSettingsClick(event) {
+  if (event.target.closest(".appearance-settings")) {
+    void handleAppearanceClick(event.target);
+    return;
+  }
   const workflowAdvancedSummary = event.target.closest(".workflow-advanced-details > summary, .workflow-advanced-settings > summary");
   if (workflowAdvancedSummary && shellState.settings && shellState.settings.workflowBuilder) {
     window.setTimeout(function() {
@@ -1732,6 +1749,9 @@ function trackSettingsDetailLoad(cardId, promise) {
 }
 
 async function closeSettingsDetail() {
+  if (shellState.settings.activeCardId === "appearance") {
+    endAppearancePreview();
+  }
   if (shellState.settings.activeCardId === "connectors" && shellState.settings.connectors && shellState.settings.connectors.activeConnectorId) {
     updateSettingsDraftFromForm();
     shellState.settings.connectors.activeConnectorId = "";
@@ -1790,7 +1810,7 @@ function renderSettingsDetail() {
   const saved = shellState.settings.lastSavedAt
     ? "<span class='settings-save-status'>Saved " + escapeHtml(compactDateTime(shellState.settings.lastSavedAt)) + "</span>"
     : "";
-  const actions = category.id === "workflows" || category.id === "connectors" || category.id === "agents" || category.id === "capabilities" || category.id === "automations" || category.id === "models"
+  const actions = category.id === "workflows" || category.id === "connectors" || category.id === "agents" || category.id === "capabilities" || category.id === "automations" || category.id === "models" || category.id === "appearance"
     ? ""
     : "<div class='settings-detail-actions'>" +
         saved +
@@ -1807,7 +1827,9 @@ function renderSettingsDetail() {
       "</header>";
   const bodyHtml = shellState.settings.loadingCardId === category.id
     ? settingsDetailLoadingHtml(category)
-    : (category.id === "workflows"
+    : (category.id === "appearance"
+      ? appearanceSettingsHtml()
+      : category.id === "workflows"
       ? workflowBuilderHtml(draft)
       : category.id === "connectors"
         ? connectorsSettingsHtml(draft)
